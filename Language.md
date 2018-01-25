@@ -58,7 +58,7 @@ if (this.x !== 2) {
 }
 ```
 
-The original 262 test claims that _"No ReferenceError is thrown when assignment is in strict-mode code and the original binding is no longer present."_, but that doesn't seem to be true when running the same test in a browser. If 'x' is declared at the beginning of the test, the test runs OK.
+The original test claims that _"No ReferenceError is thrown when assignment is in strict-mode code and the original binding is no longer present."_, but that doesn't seem to be true when running the test in a browser. If 'x' is declared at the beginning of the test, the test runs OK.
 
 ---
 ```
