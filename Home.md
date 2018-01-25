@@ -1,1 +1,9 @@
-Welcome to the web-platform-tests wiki!
+Running test262 as web-platform-tests
+
+Blocks:
+
+* annexB
+* built-ins
+* intl402
+* language
+
