@@ -27,7 +27,7 @@ language/expressions/prefix-increment/S11.4.4_A5_T5.html
 
 Comments:
 
-language/expressions/assignment/S11.13.1_A5_T5.js
+Original test: language/expressions/assignment/S11.13.1_A5_T5.js
 
 ```javascript
 /*---
