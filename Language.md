@@ -5,10 +5,6 @@ IFrame:
 * Distinct errors: 30
 * Total files: 557
 
-IFrame
-Distinct errors: 31
-Total files: 771
-
 ```
 ReferenceError: assignment to undeclared variable x
 language/expressions/assignment/S11.13.1_A5_T5.html
@@ -28,14 +24,14 @@ language/expressions/postfix-increment/S11.3.1_A5_T5.html
 language/expressions/prefix-decrement/S11.4.5_A5_T5.html
 language/expressions/prefix-increment/S11.4.4_A5_T5.html
 ```
---
+---
 ```
 ReferenceError: invalid assignment left-hand side
 language/reserved-words/ident-reference-false-escaped.html
 language/reserved-words/ident-reference-null-escaped.html
 language/reserved-words/ident-reference-true-escaped.html
 ```
---
+---
 ```
 SyntaxError: bad method definition
 language/expressions/class/fields-asi-1.html
@@ -97,7 +93,7 @@ language/statements/class/privatename-not-valid-eval-earlyerr-3.html
 language/statements/class/static-fielddefinition-initializer-abrupt-completion.html
 language/statements/class/super-fielddefinition-initializer-abrupt-completion.html
 ```
---
+---
 ```
 SyntaxError: identifier starts immediately after numeric literal
 language/expressions/addition/bigint-arithmetic.html
@@ -183,7 +179,7 @@ language/expressions/unary-plus/bigint-throws.html
 language/expressions/unsigned-right-shift/bigint-non-primitive.html
 language/expressions/unsigned-right-shift/bigint.html
 ```
---
+---
 ```
 SyntaxError: illegal character
 language/expressions/class/fields-after-same-line-gen-private-names.html
@@ -269,13 +265,13 @@ language/statements/class/privatename-not-valid-eval-earlyerr-4.html
 language/statements/class/privatename-not-valid-eval-earlyerr-5.html
 language/statements/class/privatename-valid-no-earlyerr.html
 ```
---
+---
 ```
 SyntaxError: missing ) after argument list
 language/eval-code/direct/import.html
 language/eval-code/indirect/import.html
 ```
---
+---
 ```
 SyntaxError: missing : after property id
 language/expressions/class/fields-after-same-line-gen-computed-names.html
@@ -517,23 +513,23 @@ language/statements/class/fields-wrapped-in-sc-static-literal-names.html
 language/statements/class/fields-wrapped-in-sc-string-literal-names.html
 language/statements/class/static-classelementname-abrupt-completion.html
 ```
---
+---
 ```
 SyntaxError: redeclaration of let test262Let
 language/global-code/script-decl-lex-lex.html
 language/global-code/script-decl-var-collision.html
 ```
---
+---
 ```
 SyntaxError: redeclaration of non-configurable global property test262NonConfigurable
 language/global-code/script-decl-lex-restricted-global.html
 ```
---
+---
 ```
 SyntaxError: redeclaration of var test262Var
 language/global-code/script-decl-lex-var.html
 ```
---
+---
 ```
 SyntaxError: unexpected token: string literal
 language/module-code/eval-rqstd-abrupt.html
@@ -544,7 +540,7 @@ language/module-code/instn-once.html
 language/module-code/instn-same-global.html
 language/module-code/instn-uniq-env-rec.html
 ```
---
+---
 ```
 TypeError: can't prevent extensions on this proxy object
 language/global-code/script-decl-func-err-non-extensible.html
@@ -553,12 +549,12 @@ language/global-code/script-decl-lex.html
 language/global-code/script-decl-var-err.html
 language/global-code/script-decl-var.html
 ```
---
+---
 ```
 TypeError: cannot declare global binding `data1': property must be configurable or both writable and enumerable
 language/global-code/script-decl-func-err-non-configurable.html
 ```
---
+---
 ```
 uncaught exception: Test262: This statement should not be evaluated.
 language/asi/S7.9.2_A1_T1.html
@@ -777,32 +773,32 @@ language/white-space/S7.2_A5_T4.html
 language/white-space/S7.2_A5_T5.html
 language/white-space/mongolian-vowel-separator.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: #1: var __evaluated =  eval("for(count=0;;) {if (count===supreme)break;else count++; }"); does not lead to throwing exception
 language/statements/for/S12.6.3_A9.1.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: #1: var __evaluated =  eval("for(var count=0;;) {if (count===supreme)break;else count++; }"); does not lead to throwing exception
 language/statements/for/S12.6.3_A9.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Binding is created but not initialized. Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/instn-named-bndng-dflt-cls.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Expected SameValue(«
 language/expressions/template-literal/tv-null-character-escape-sequence.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Expected SameValue(«[object Object]», «[object Object]») to be true
 language/expressions/super/realm.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Expected SameValue(«true», «false») to be true
 language/expressions/assignment/fn-name-lhs-cover.html
@@ -810,12 +806,12 @@ language/expressions/assignment/fn-name-lhs-member.html
 language/expressions/function/name.html
 language/expressions/generators/name.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Expected a DummyError but got a Test262Error
 language/expressions/assignment/S11.13.1_A7_T3.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Expected a DummyError but got a TypeError
 language/expressions/postfix-decrement/S11.3.2_A6_T1.html
@@ -827,14 +823,14 @@ language/expressions/prefix-decrement/S11.4.5_A6_T2.html
 language/expressions/prefix-increment/S11.4.4_A6_T1.html
 language/expressions/prefix-increment/S11.4.4_A6_T2.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/instn-named-bndng-dflt-named.html
 language/module-code/instn-named-bndng-dflt-star.html
 language/module-code/namespace/internals/get-str-found-uninit.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Expected a TypeError but got a Test262Error
 language/expressions/assignment/S11.13.1_A7_T1.html
@@ -862,27 +858,27 @@ language/expressions/compound-assignment/S11.13.2_A7.8_T2.html
 language/expressions/compound-assignment/S11.13.2_A7.9_T1.html
 language/expressions/compound-assignment/S11.13.2_A7.9_T2.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: Should not access the `next` method after the iteration prologue.
 language/statements/for-of/iterator-next-reference.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: `compareArray(Object.getOwnPropertyNames(C), ['1', '2', 'length', 'prototype', 'a', 'c', 'name'])` returns `true`
 language/computed-property-names/class/static/method-number.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: `compareArray(Object.getOwnPropertyNames(C), ['length', 'prototype', 'a', 'b', 'c', 'd', 'name'])` returns `true`
 language/computed-property-names/class/static/method-string.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: `compareArray(Object.getOwnPropertyNames(C), ['length', 'prototype', 'a', 'c', 'name'])` returns `true`
 language/computed-property-names/class/static/method-symbol.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: binding is created but not initialized Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/instn-iee-bndng-cls.html
@@ -893,14 +889,15 @@ language/module-code/instn-named-bndng-const.html
 language/module-code/instn-named-bndng-dflt-expr.html
 language/module-code/instn-named-bndng-let.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: binding unmodified: local1 Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/namespace/internals/delete-exported-uninit.html
 ```
---
+---
 ```
 uncaught exception: Test262Error: hasOwnProperty: local1 Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/namespace/internals/get-own-property-str-found-uninit.html
 ```
---
+---
+```
