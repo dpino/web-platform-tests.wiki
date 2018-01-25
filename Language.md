@@ -150,6 +150,7 @@ assert.sameValue(obj['lol'], 42);
 ```
 
 When running this test inside a browser, either Firefox and Chrome, a SyntaxError is thrown at line:
+
 ```javascript
 x = obj
 ```
