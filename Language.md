@@ -2,8 +2,8 @@
 
 IFrame:
 
-* Distinct errors: 30
-* Total files: 557
+* Distinct errors: 28
+* Total files: 552
 
 ```
 ReferenceError: assignment to undeclared variable x
@@ -60,13 +60,6 @@ if (this.x !== 2) {
 
 The original test claims that _"No ReferenceError is thrown when assignment is in strict-mode code and the original binding is no longer present."_, but that doesn't seem to be true when running the test in a browser. If 'x' is declared at the beginning of the test, the test runs OK.
 
----
-```
-ReferenceError: invalid assignment left-hand side
-language/reserved-words/ident-reference-false-escaped.html
-language/reserved-words/ident-reference-null-escaped.html
-language/reserved-words/ident-reference-true-escaped.html
-```
 ---
 ```
 SyntaxError: bad method definition
@@ -128,7 +121,41 @@ language/statements/class/privatefieldset-typeerror-1.html
 language/statements/class/privatename-not-valid-eval-earlyerr-3.html
 language/statements/class/static-fielddefinition-initializer-abrupt-completion.html
 language/statements/class/super-fielddefinition-initializer-abrupt-completion.html
+
+Comments:
+
+Original test: language/expressions/class/fields-asi-1.js
+
+```javascript
+// Copyright (C) 2017 Valerie Young. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+description: ASI test in field declarations -- computed name interpreted as property
+esid: sec-automatic-semicolon-insertion
+features: [class-fields]
+---*/
+
+var obj = {}
+var C = class {
+  x = obj
+  ['lol'] = 42
+}
+
+var c = new C();
+
+assert.sameValue(c.x, 42)
+assert.sameValue(obj['lol'], 42);
+});
 ```
+
+When running this test inside a browser, either Firefox and Chrome, a SyntaxError is thrown at line:
+```javascript
+x = obj
+```
+
+The issue is that this block of tests, test class-fields (https://github.com/tc39/proposal-class-fields) which is a feature not yet supported in browsers.
+
 ---
 ```
 SyntaxError: identifier starts immediately after numeric literal
@@ -215,6 +242,11 @@ language/expressions/unary-plus/bigint-throws.html
 language/expressions/unsigned-right-shift/bigint-non-primitive.html
 language/expressions/unsigned-right-shift/bigint.html
 ```
+
+Comments:
+
+These tests depend on the feature "BigInt", which is not supported yet in Firefox.
+
 ---
 ```
 SyntaxError: illegal character
@@ -301,12 +333,11 @@ language/statements/class/privatename-not-valid-eval-earlyerr-4.html
 language/statements/class/privatename-not-valid-eval-earlyerr-5.html
 language/statements/class/privatename-valid-no-earlyerr.html
 ```
----
-```
-SyntaxError: missing ) after argument list
-language/eval-code/direct/import.html
-language/eval-code/indirect/import.html
-```
+
+Comments:
+
+These tests depend on the feature "class-fields", which is not supported yet in Firefox.
+
 ---
 ```
 SyntaxError: missing : after property id
@@ -549,6 +580,11 @@ language/statements/class/fields-wrapped-in-sc-static-literal-names.html
 language/statements/class/fields-wrapped-in-sc-string-literal-names.html
 language/statements/class/static-classelementname-abrupt-completion.html
 ```
+
+Comments:
+
+These tests depend on the features "[computed-property-names, generators, class-fields]". Both _computer-property-names_ and _class-fields_ are not supported yet in Firefox.
+
 ---
 ```
 SyntaxError: redeclaration of let test262Let
@@ -589,225 +625,6 @@ language/global-code/script-decl-var.html
 ```
 TypeError: cannot declare global binding `data1': property must be configurable or both writable and enumerable
 language/global-code/script-decl-func-err-non-configurable.html
-```
----
-```
-uncaught exception: Test262: This statement should not be evaluated.
-language/asi/S7.9.2_A1_T1.html
-language/asi/S7.9.2_A1_T3.html
-language/asi/S7.9.2_A1_T6.html
-language/asi/S7.9_A10_T2.html
-language/asi/S7.9_A10_T4.html
-language/asi/S7.9_A10_T6.html
-language/asi/S7.9_A10_T8.html
-language/asi/S7.9_A11_T4.html
-language/asi/S7.9_A11_T8.html
-language/asi/S7.9_A4.html
-language/asi/S7.9_A5.1_T1.html
-language/asi/S7.9_A5.3_T1.html
-language/asi/S7.9_A6.2_T1.html
-language/asi/S7.9_A6.2_T10.html
-language/asi/S7.9_A6.2_T2.html
-language/asi/S7.9_A6.2_T3.html
-language/asi/S7.9_A6.2_T4.html
-language/asi/S7.9_A6.2_T5.html
-language/asi/S7.9_A6.2_T6.html
-language/asi/S7.9_A6.2_T7.html
-language/asi/S7.9_A6.2_T8.html
-language/asi/S7.9_A6.2_T9.html
-language/asi/S7.9_A6.3_T1.html
-language/asi/S7.9_A6.3_T2.html
-language/asi/S7.9_A6.3_T3.html
-language/asi/S7.9_A6.3_T4.html
-language/asi/S7.9_A6.3_T5.html
-language/asi/S7.9_A6.3_T6.html
-language/asi/S7.9_A6.3_T7.html
-language/asi/S7.9_A6.4_T1.html
-language/asi/S7.9_A6.4_T2.html
-language/asi/S7.9_A9_T6.html
-language/asi/S7.9_A9_T7.html
-language/asi/S7.9_A9_T8.html
-language/comments/S7.4_A4_T4.html
-language/expressions/arrow-function/syntax/early-errors/asi-restriction-invalid-parenless-parameters-expression-body.html
-language/expressions/arrow-function/syntax/early-errors/asi-restriction-invalid-parenless-parameters.html
-language/expressions/arrow-function/syntax/early-errors/asi-restriction-invalid.html
-language/expressions/async-arrow-function/early-errors-arrow-formals-lineterminator.html
-language/expressions/async-arrow-function/escaped-async.html
-language/expressions/async-function/escaped-async.html
-language/expressions/async-generator/early-errors-expression-yield-star-after-newline.html
-language/expressions/async-generator/escaped-async.html
-language/expressions/generators/yield-star-after-newline.html
-language/expressions/new.target/escaped-new.html
-language/expressions/new.target/escaped-target.html
-language/expressions/object/method-definition/async-gen-meth-escaped-async.html
-language/expressions/object/method-definition/async-meth-escaped-async.html
-language/expressions/object/method-definition/early-errors-object-method-async-lineterminator.html
-language/expressions/object/method-definition/escaped-get.html
-language/expressions/object/method-definition/escaped-set.html
-language/expressions/object/method-definition/yield-star-after-newline.html
-language/expressions/template-literal/invalid-legacy-octal-escape-sequence.html
-language/keywords/ident-ref-this.html
-language/line-terminators/S7.3_A2.1_T2.html
-language/line-terminators/S7.3_A2.2_T2.html
-language/line-terminators/S7.3_A3.1_T3.html
-language/line-terminators/S7.3_A3.2_T1.html
-language/line-terminators/S7.3_A3.2_T3.html
-language/line-terminators/S7.3_A6_T1.html
-language/line-terminators/S7.3_A6_T2.html
-language/line-terminators/S7.3_A6_T3.html
-language/line-terminators/S7.3_A6_T4.html
-language/literals/numeric/S7.8.3_A6.1_T1.html
-language/literals/numeric/S7.8.3_A6.1_T2.html
-language/literals/numeric/S7.8.3_A6.2_T1.html
-language/literals/numeric/S7.8.3_A6.2_T2.html
-language/literals/numeric/binary-invalid-unicode.html
-language/literals/numeric/octal-invalid-unicode.html
-language/literals/regexp/S7.8.5_A1.2_T2.html
-language/literals/regexp/S7.8.5_A1.2_T3.html
-language/literals/regexp/S7.8.5_A1.2_T4.html
-language/literals/regexp/S7.8.5_A1.3_T1.html
-language/literals/regexp/S7.8.5_A1.3_T3.html
-language/literals/regexp/S7.8.5_A2.2_T1.html
-language/literals/regexp/S7.8.5_A2.3_T1.html
-language/literals/regexp/S7.8.5_A2.3_T3.html
-language/literals/regexp/early-err-flags-unicode-escape.html
-language/literals/regexp/u-dec-esc.html
-language/literals/regexp/u-invalid-class-escape.html
-language/literals/regexp/u-invalid-identity-escape.html
-language/literals/regexp/u-invalid-legacy-octal-escape.html
-language/literals/regexp/u-invalid-non-empty-class-ranges-no-dash-b.html
-language/literals/regexp/u-invalid-non-empty-class-ranges.html
-language/literals/regexp/u-invalid-oob-decimal-escape.html
-language/literals/string/S7.8.4_A1.1_T1.html
-language/literals/string/S7.8.4_A1.1_T2.html
-language/literals/string/S7.8.4_A1.2_T1.html
-language/literals/string/S7.8.4_A1.2_T2.html
-language/literals/string/S7.8.4_A3.1_T2.html
-language/literals/string/S7.8.4_A3.2_T2.html
-language/module-code/comment-single-line-html-open.html
-language/module-code/early-import-arguments.html
-language/module-code/early-import-as-arguments.html
-language/module-code/early-import-as-eval.html
-language/module-code/early-import-eval.html
-language/module-code/parse-err-hoist-lex-fun.html
-language/module-code/parse-err-hoist-lex-gen.html
-language/punctuators/S7.7_A2_T1.html
-language/punctuators/S7.7_A2_T10.html
-language/punctuators/S7.7_A2_T2.html
-language/punctuators/S7.7_A2_T3.html
-language/punctuators/S7.7_A2_T4.html
-language/punctuators/S7.7_A2_T5.html
-language/punctuators/S7.7_A2_T6.html
-language/punctuators/S7.7_A2_T7.html
-language/punctuators/S7.7_A2_T8.html
-language/punctuators/S7.7_A2_T9.html
-language/reserved-words/await-module.html
-language/reserved-words/ident-reference-false.html
-language/reserved-words/ident-reference-null.html
-language/reserved-words/ident-reference-true.html
-language/statements/async-function/escaped-async.html
-language/statements/async-generator/escaped-async.html
-language/statements/block/S12.1_A4_T1.html
-language/statements/block/S12.1_A4_T2.html
-language/statements/break/S12.8_A1_T1.html
-language/statements/break/S12.8_A1_T2.html
-language/statements/break/S12.8_A1_T3.html
-language/statements/break/S12.8_A1_T4.html
-language/statements/class/async-gen-meth-escaped-async.html
-language/statements/class/async-meth-escaped-async.html
-language/statements/class/definition/methods-gen-yield-star-after-newline.html
-language/statements/class/syntax/escaped-static.html
-language/statements/const/syntax/const-declaring-let-split-across-two-lines.html
-language/statements/continue/S12.7_A1_T1.html
-language/statements/continue/S12.7_A1_T2.html
-language/statements/continue/S12.7_A1_T3.html
-language/statements/continue/S12.7_A1_T4.html
-language/statements/do-while/S12.6.1_A12.html
-language/statements/do-while/S12.6.1_A15.html
-language/statements/do-while/S12.6.1_A6_T1.html
-language/statements/do-while/S12.6.1_A6_T2.html
-language/statements/do-while/S12.6.1_A6_T3.html
-language/statements/do-while/S12.6.1_A6_T4.html
-language/statements/do-while/S12.6.1_A6_T5.html
-language/statements/do-while/S12.6.1_A6_T6.html
-language/statements/expression/S12.4_A1.html
-language/statements/for-await-of/escaped-of.html
-language/statements/for-in/S12.6.4_A15.html
-language/statements/for-of/escaped-of.html
-language/statements/for/S12.6.3_A11.1_T3.html
-language/statements/for/S12.6.3_A11_T3.html
-language/statements/for/S12.6.3_A12.1_T3.html
-language/statements/for/S12.6.3_A12_T3.html
-language/statements/for/S12.6.3_A4.1.html
-language/statements/for/S12.6.3_A4_T1.html
-language/statements/for/S12.6.3_A4_T2.html
-language/statements/for/S12.6.3_A7.1_T1.html
-language/statements/for/S12.6.3_A7.1_T2.html
-language/statements/for/S12.6.3_A7_T1.html
-language/statements/for/S12.6.3_A7_T2.html
-language/statements/for/S12.6.3_A8.1_T1.html
-language/statements/for/S12.6.3_A8.1_T2.html
-language/statements/for/S12.6.3_A8.1_T3.html
-language/statements/for/S12.6.3_A8_T1.html
-language/statements/for/S12.6.3_A8_T2.html
-language/statements/for/S12.6.3_A8_T3.html
-language/statements/function/S13_A7_T3.html
-language/statements/generators/yield-star-after-newline.html
-language/statements/if/S12.5_A11.html
-language/statements/if/S12.5_A6_T1.html
-language/statements/if/S12.5_A6_T2.html
-language/statements/if/S12.5_A8.html
-language/statements/labeled/let-array-with-newline.html
-language/statements/labeled/value-await-module-escaped.html
-language/statements/labeled/value-await-module.html
-language/statements/let/syntax/let-let-declaration-split-across-two-lines.html
-language/statements/let/syntax/let-let-declaration-with-initializer-split-across-two-lines.html
-language/statements/return/S12.9_A1_T1.html
-language/statements/return/S12.9_A1_T10.html
-language/statements/return/S12.9_A1_T2.html
-language/statements/return/S12.9_A1_T3.html
-language/statements/return/S12.9_A1_T4.html
-language/statements/return/S12.9_A1_T5.html
-language/statements/return/S12.9_A1_T6.html
-language/statements/return/S12.9_A1_T7.html
-language/statements/return/S12.9_A1_T8.html
-language/statements/return/S12.9_A1_T9.html
-language/statements/try/S12.14_A16_T1.html
-language/statements/try/S12.14_A16_T10.html
-language/statements/try/S12.14_A16_T11.html
-language/statements/try/S12.14_A16_T12.html
-language/statements/try/S12.14_A16_T13.html
-language/statements/try/S12.14_A16_T14.html
-language/statements/try/S12.14_A16_T15.html
-language/statements/try/S12.14_A16_T2.html
-language/statements/try/S12.14_A16_T3.html
-language/statements/try/S12.14_A16_T5.html
-language/statements/try/S12.14_A16_T6.html
-language/statements/try/S12.14_A16_T7.html
-language/statements/try/S12.14_A16_T8.html
-language/statements/try/S12.14_A16_T9.html
-language/statements/variable/S12.2_A8_T1.html
-language/statements/variable/S12.2_A8_T2.html
-language/statements/variable/S12.2_A8_T3.html
-language/statements/variable/S12.2_A8_T4.html
-language/statements/variable/S12.2_A8_T5.html
-language/statements/variable/S12.2_A8_T6.html
-language/statements/variable/S12.2_A8_T7.html
-language/statements/variable/S12.2_A8_T8.html
-language/statements/while/S12.6.2_A15.html
-language/statements/while/S12.6.2_A6_T1.html
-language/statements/while/S12.6.2_A6_T2.html
-language/statements/while/S12.6.2_A6_T3.html
-language/statements/while/S12.6.2_A6_T4.html
-language/statements/while/S12.6.2_A6_T5.html
-language/statements/while/S12.6.2_A6_T6.html
-language/statements/with/let-array-with-newline.html
-language/white-space/S7.2_A5_T1.html
-language/white-space/S7.2_A5_T2.html
-language/white-space/S7.2_A5_T3.html
-language/white-space/S7.2_A5_T4.html
-language/white-space/S7.2_A5_T5.html
-language/white-space/mongolian-vowel-separator.html
 ```
 ---
 ```
@@ -936,4 +753,3 @@ uncaught exception: Test262Error: hasOwnProperty: local1 Expected a ReferenceErr
 language/module-code/namespace/internals/get-own-property-str-found-uninit.html
 ```
 ---
-```
