@@ -2,8 +2,8 @@
 
 IFrame:
 
-* Distinct errors: 28
-* Total files: 552
+* Distinct errors: 27
+* Total files: 545
 
 ```
 ReferenceError: assignment to undeclared variable x
@@ -593,28 +593,35 @@ SyntaxError: redeclaration of let test262Let
 language/global-code/script-decl-lex-lex.html
 language/global-code/script-decl-var-collision.html
 ```
+
+Comments:
+
+This error is caused due to a not correct implementation of `evalScript`. The function adds a snippet of JavaScript code to a script element created on the fly and appended to `document.body`. The test checks whether `evalScript` launched a SyntaxError on adding the code. The issue is that in the implementation of `evalScript` appending an script element to `document.body` is a synchronous operation, however evaluation that code and returning a result is an asychronous operation.
+
+I have explored other ways of implementing `evalScript`. I tried out `eshost` implementation, which didn't work to fix this case. I also implement a version that serializes the operations using a promise, but it didn't work either. One last thing I want to try is to rewrite the test using promises.
+
 ---
 ```
 SyntaxError: redeclaration of non-configurable global property test262NonConfigurable
 language/global-code/script-decl-lex-restricted-global.html
 ```
+
+Comments:
+
+See above.
+
 ---
 ```
 SyntaxError: redeclaration of var test262Var
 language/global-code/script-decl-lex-var.html
 ```
+
+Comments:
+
+See above.
+
 ---
-```
-SyntaxError: unexpected token: string literal
-language/module-code/eval-rqstd-abrupt.html
-language/module-code/eval-rqstd-once.html
-language/module-code/eval-rqstd-order.html
-language/module-code/eval-self-once.html
-language/module-code/instn-once.html
-language/module-code/instn-same-global.html
-language/module-code/instn-uniq-env-rec.html
-```
----
+
 ```
 TypeError: can't prevent extensions on this proxy object
 language/global-code/script-decl-func-err-non-extensible.html
@@ -623,31 +630,223 @@ language/global-code/script-decl-lex.html
 language/global-code/script-decl-var-err.html
 language/global-code/script-decl-var.html
 ```
+
+Comments:
+
+Original file: language/global-code/script-decl-func-err-non-extensible.js
+
+```javascript
+/*
+esid: sec-globaldeclarationinstantiation
+es6id: 15.1.8
+description: >
+  Declaration of function when there is no corresponding global property and
+  the global object is non-extensible
+info: |
+  [...]
+  9. Let declaredFunctionNames be a new empty List.
+  10. For each d in varDeclarations, in reverse list order do
+      a. If d is neither a VariableDeclaration or a ForBinding, then
+         i. Assert: d is either a FunctionDeclaration or a
+            GeneratorDeclaration.
+         ii. NOTE If there are multiple FunctionDeclarations for the same name,
+             the last declaration is used.
+         iii. Let fn be the sole element of the BoundNames of d.
+         iv. If fn is not an element of declaredFunctionNames, then
+             1. Let fnDefinable be ? envRec.CanDeclareGlobalFunction(fn).
+             2. If fnDefinable is false, throw a TypeError exception.
+
+  8.1.1.4.16 CanDeclareGlobalFunction
+
+  1. Let envRec be the global Environment Record for which the method was
+     invoked.
+  2. Let ObjRec be envRec.[[ObjectRecord]].
+  3. Let globalObject be the binding object for ObjRec.
+  4. Let existingProp be ? globalObject.[[GetOwnProperty]](N).
+  5. If existingProp is undefined, return ? IsExtensible(globalObject).
+---*/
+
+var executed = false;
+
+Object.preventExtensions(this);
+
+assert.throws(TypeError, function() {
+  $262.evalScript('executed = true; function test262() {}');
+});
+
+assert.sameValue(executed, false);
+```
+
+When running the test in a browser (Firefox, Chrome) a TypeError is launched in line:
+
+```javacript
+Object.preventExtensions(this);
+```
+
 ---
+
 ```
 TypeError: cannot declare global binding `data1': property must be configurable or both writable and enumerable
 language/global-code/script-decl-func-err-non-configurable.html
 ```
+
+Comments:
+
+`assertThrows` cannot catch Error launched by `evalScript`.
+
 ---
 ```
 uncaught exception: Test262Error: #1: var __evaluated =  eval("for(count=0;;) {if (count===supreme)break;else count++; }"); does not lead to throwing exception
 language/statements/for/S12.6.3_A9.1.html
 ```
+
+Comments:
+
+Original test: language/statements/for/S12.6.3_A9.1.js
+
+```javascript
+// Copyright 2009 the Sputnik authors.  All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+info: >
+    The result of evaluating "for( ExpNoIn;Exp;Exp)" loop is returning
+    (normal, evalValue, empty)
+es5id: 12.6.3_A9.1
+description: Using eval
+---*/
+
+var supreme, count;
+supreme=5;
+
+//////////////////////////////////////////////////////////////////////////////
+//CHECK#
+try {
+    var __evaluated =  eval("for(count=0;;) {if (count===supreme)break;else count++; }");
+    if (__evaluated !== void 0) {
+        $ERROR('#1: __evaluated === 4. Actual:  __evaluated ==='+ __evaluated  );
+    }
+} catch (e) {
+    $ERROR('#1: var __evaluated =  eval("for(count=0;;) {if (count===supreme)break;else count++; }"); does not lead to throwing exception');
+}
+```
+When running the test in Firefox the result of __evaluated is !== 0, so the _then_ branch is taken throwing an error that is caught by the `catch` statement and reported. 
+
+When running the test in Chrome it runs as expected.
+
 ---
 ```
 uncaught exception: Test262Error: #1: var __evaluated =  eval("for(var count=0;;) {if (count===supreme)break;else count++; }"); does not lead to throwing exception
 language/statements/for/S12.6.3_A9.html
 ```
+
+Comments:
+
+The tests works as expected in Chrome.
+
 ---
 ```
 uncaught exception: Test262Error: Binding is created but not initialized. Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/instn-named-bndng-dflt-cls.html
 ```
+
+Comments:
+
+Original test:
+
+```javascript
+// Copyright (C) 2016 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+description: >
+    Imported binding reflects state of exported default binding ("anonymous"
+    class declaration)
+esid: sec-moduledeclarationinstantiation
+info: |
+    [...]
+    17. For each element d in lexDeclarations do
+        a. For each element dn of the BoundNames of d do
+           i. If IsConstantDeclaration of d is true, then
+              [...]
+           ii. Else,
+               1. Perform ! envRec.CreateMutableBinding(dn, false).
+           iii. If d is a GeneratorDeclaration production or a
+                FunctionDeclaration production, then
+                1. Let fo be the result of performing InstantiateFunctionObject
+                   for d with argument env.
+                2. Call envRec.InitializeBinding(dn, fo).
+    [...]
+
+    14.5 Class Definitions
+
+    Syntax
+
+    ClassDeclaration[Yield, Default]:
+
+        class BindingIdentifier[?Yield] ClassTail[?Yield]
+        [+Default] class ClassTail[?Yield]
+flags: [module]
+---*/
+
+assert.throws(ReferenceError, function() {
+  typeof C;
+}, 'Binding is created but not initialized.');
+
+export default class {};
+import C from './instn-named-bndng-dflt-cls.js';
+
+```
+
+The tests expects that a ReferenceError is thrown when checking for `typeof C`. At the time of the check module C should be imported but not initialized yet. This doesn't seem to be the case though.
+
+```
+
+```
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«
 language/expressions/template-literal/tv-null-character-escape-sequence.html
 ```
+
+Comments:
+
+```javascript
+// Copyright (C) 2014 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+es6id: 11.8.6.1
+description: Template values of the null character escape sequence
+info: >
+    The TV of TemplateCharacter :: \ EscapeSequence is the SV of
+    EscapeSequence.
+    The TRV of EscapeSequence :: 0 is the code unit value 0x0030.
+---*/
+
+var calls = 0;
+
+(function(s) {
+  calls++;
+  assert.sameValue(s[0], '^@');
+  assert.sameValue(s.raw[0], '\\0');
+})`\0`;
+assert.sameValue(calls, 1);
+```
+
+Error also happens when running the test in Chrome, however the error message is somehow clearer:
+
+```javascript
+Uncaught Test262Error: Expected SameValue(«», «�») to be true
+```
+
+It seems the error is in the line that checks whether \0 is equals to ^@:
+
+```javascript
+  assert.sameValue(s[0], '^@');
+```
+
+The other check works OK.
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«[object Object]», «[object Object]») to be true
@@ -661,6 +860,46 @@ language/expressions/assignment/fn-name-lhs-member.html
 language/expressions/function/name.html
 language/expressions/generators/name.html
 ```
+
+Comments:
+
+```javascript
+// Copyright (C) 2015 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+es6id: 12.14.4
+description: Left-hand side as a CoverParenthesizedExpression
+info: >
+    AssignmentExpression[In, Yield] :
+        LeftHandSideExpression[?Yield] = AssignmentExpression[?In, ?Yield]
+
+    1. If LeftHandSideExpression is neither an ObjectLiteral nor an
+       ArrayLiteral, then
+       [...]
+       e. If IsAnonymousFunctionDefinition(AssignmentExpression) and
+          IsIdentifierRef of LeftHandSideExpression are both true, then
+
+          i. Let hasNameProperty be HasOwnProperty(rval, "name").
+          ii. ReturnIfAbrupt(hasNameProperty).
+          iii. If hasNameProperty is false, perform SetFunctionName(rval,
+               GetReferencedName(lref)).
+---*/
+
+var fn;
+
+(fn) = function() {};
+
+assert.sameValue(Object.hasOwnProperty.call(fn, 'name'), false);
+```
+
+The assert statement expects `fn` doesn't have a property called `name` defined but that's not the case. The test also fails in Chrome.
+
+```
+
+```
+
+
 ---
 ```
 uncaught exception: Test262Error: Expected a DummyError but got a Test262Error
