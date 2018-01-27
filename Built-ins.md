@@ -37,6 +37,11 @@ built-ins/BigInt/prototype/valueOf/this-value-invalid-object-throws.html
 built-ins/BigInt/prototype/valueOf/this-value-invalid-primitive-throws.html
 built-ins/DataView/prototype/setBigInt64/set-values-return-undefined.html
 ```
+
+Comments:
+
+`BigInt` is not supported in target Firefox.
+
 ---
 ```
 ReferenceError: BigInt64Array is not defined
@@ -49,6 +54,11 @@ built-ins/TypedArrays/BigInt64Array/prototype/BYTES_PER_ELEMENT.html
 built-ins/TypedArrays/BigInt64Array/prototype/constructor.html
 built-ins/TypedArrays/BigInt64Array/prototype/proto.html
 ```
+
+Comments:
+
+`BigInt` is not supported in target Firefox.
+
 ---
 ```
 ReferenceError: BigUint64Array is not defined
@@ -61,6 +71,11 @@ built-ins/TypedArrays/BigUint64Array/prototype/BYTES_PER_ELEMENT.html
 built-ins/TypedArrays/BigUint64Array/prototype/constructor.html
 built-ins/TypedArrays/BigUint64Array/prototype/proto.html
 ```
+
+Comments:
+
+`BigInt` is not supported in target Firefox.
+
 ---
 ```
 ReferenceError: global is not defined
@@ -148,6 +163,11 @@ built-ins/Number/bigint-conversion.html
 built-ins/Object/bigint.html
 built-ins/Object/setPrototypeOf/bigint.html
 ```
+
+Comments:
+
+`BigInt` is not supported in target Firefox.
+
 ---
 ```
 SyntaxError: invalid identity escape in regular expression
@@ -527,6 +547,11 @@ built-ins/RegExp/property-escapes/generated/XID_Start.html
 built-ins/RegExp/property-escapes/grammar-extensions.html
 built-ins/RegExp/property-escapes/loose-matching.html
 ```
+
+Comments:
+
+Tests require feature `["regexp-unicode-property-escapes"]`, which is not supported in target Firefox.
+
 ---
 ```
 SyntaxError: invalid regexp group
@@ -566,6 +591,10 @@ built-ins/RegExp/named-groups/unicode-match.html
 built-ins/RegExp/named-groups/unicode-property-names.html
 built-ins/RegExp/named-groups/unicode-references.html
 ```
+
+Comment:
+
+Tests require feature `["regexp-lookbehind"]`, which is not supported in target Firefox.
 ---
 ```
 SyntaxError: invalid regular expression flag s
@@ -575,12 +604,18 @@ built-ins/RegExp/prototype/dotAll/this-val-regexp.html
 built-ins/RegExp/prototype/flags/return-order.html
 built-ins/RegExp/prototype/flags/this-val-regexp.html
 ```
+
+Tests require feature  `["regexp-dotall"]`, which is not supported in target Firefox.
+
 ---
 ```
 SyntaxError: missing ) after argument list
 built-ins/BigInt/constructor-from-string-syntax-errors.html
 built-ins/BigInt/value-of-throws.html
 ```
+
+`BigInt` is not supported in target Firefox.
+
 ---
 ```
 TypeError: Function.prototype.toString called on incompatible object
@@ -608,6 +643,11 @@ built-ins/Date/proto-from-ctor-realm-zero.html
 uncaught exception: Test262Error: $0x Expected a SyntaxError but got a ReferenceError
 built-ins/BigInt/parseInt/empty.html
 ```
+
+Comments:
+
+`BigInt` is not supported in target Firefox.
+
 ---
 ```
 uncaught exception: Test262Error: $0x radix 2 Expected a SyntaxError but got a ReferenceError
@@ -628,18 +668,33 @@ built-ins/Function/prototype/restricted-property-caller.html
 uncaught exception: Test262Error: -0 Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/Set/key-is-minus-zero.html
 ```
+
+Comments:
+
+`Float64Array` is not supported in target Firefox.
+
 ---
 ```
 uncaught exception: Test262Error: -1 Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/DefineOwnProperty/key-is-lower-than-zero.html
 built-ins/TypedArrays/internals/Set/key-is-out-of-bounds.html
 ```
+
+Comments:
+
+`Float64Array` is not supported in target Firefox.
+
 ---
 ```
 uncaught exception: Test262Error: 0 Expected a SyntaxError but got a ReferenceError
 built-ins/BigInt/parseInt/radix-37.html
 built-ins/BigInt/parseInt/radix-one.html
 ```
+
+Comments:
+
+`BigInt` is not supported in target Firefox.
+
 ---
 ```
 uncaught exception: Test262Error: 0 Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
@@ -651,12 +706,20 @@ built-ins/TypedArrays/internals/HasProperty/detached-buffer.html
 uncaught exception: Test262Error: 0.1 Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/DefineOwnProperty/key-is-not-integer.html
 ```
+Comments:
+
+`Float64Array` is not supported in target Firefox.
+
 ---
 ```
 uncaught exception: Test262Error: 1.1 Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/HasProperty/key-is-not-integer.html
 built-ins/TypedArrays/internals/Set/key-is-not-integer.html
 ```
+Comments:
+
+`Float64Array` is not supported in target Firefox.
+
 ---
 ```
 uncaught exception: Test262Error: DataView access at index -1 should throw Expected a RangeError but got a TypeError
