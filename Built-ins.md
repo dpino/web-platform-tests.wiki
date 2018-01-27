@@ -1,8 +1,8 @@
 Target browser: Firefox Nightly 60.0a1 (2018-01-26).
 
 IFrame:
-* Distinct errors: 78
-* Total files: 688
+* Distinct errors: 52
+* Total files: 633
 
 ```
 ReferenceError: BigInt is not defined
@@ -620,11 +620,6 @@ Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
-TypeError: Function.prototype.toString called on incompatible object
-built-ins/GeneratorFunction/proto-from-ctor-realm.html
-```
----
-```
 TypeError: join method called on incompatible Float64ArrayPrototype
 built-ins/TypedArrays/buffer-arg-proto-from-ctor-realm-sab.html
 built-ins/TypedArrays/buffer-arg-proto-from-ctor-realm.html
@@ -638,13 +633,6 @@ Comments:
 
 Target browser does not support 'Float64Array'.
 
----
-```
-TypeError: toString method called on incompatible Object
-built-ins/Date/proto-from-ctor-realm-one.html
-built-ins/Date/proto-from-ctor-realm-two.html
-built-ins/Date/proto-from-ctor-realm-zero.html
-```
 ---
 ```
 uncaught exception: Test262Error: $0x Expected a SyntaxError but got a ReferenceError
