@@ -80,11 +80,6 @@ Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
-ReferenceError: global is not defined
-built-ins/global/global-object.html
-```
----
-```
 SyntaxError: identifier starts immediately after numeric literal
 built-ins/BigInt/asIntN/arithmetic.html
 built-ins/BigInt/asIntN/bigint-tobigint.html
