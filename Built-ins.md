@@ -1,8 +1,8 @@
 Target browser: Firefox Nightly 60.0a1 (2018-01-26).
 
 IFrame:
-* Distinct errors: 52
-* Total files: 633
+* Distinct errors: 53
+* Total files: 622
 
 ```
 ReferenceError: BigInt is not defined
