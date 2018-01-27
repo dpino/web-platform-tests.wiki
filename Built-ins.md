@@ -1224,11 +1224,6 @@ Target browser does not support 'Float64Array'.
 
 ---
 ```
-uncaught exception: Test262Error: detaching a ArrayBuffer during setting an element of a typed array viewing it should throw Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
-built-ins/TypedArrays/internals/Set/tonumber-value-detached-buffer.html
-```
----
-```
 uncaught exception: Test262Error: dotAll: string Expected SameValue(«», «s») to be true
 built-ins/RegExp/prototype/flags/coercion-dotall.html
 ```
