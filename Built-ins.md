@@ -1024,6 +1024,11 @@ Target browser does not support 'Float32Array'.
 uncaught exception: Test262Error: Let dotAll be ToBoolean(? Get(R, "dotAll")) Expected a Test262Error to be thrown but no exception was thrown at all
 built-ins/RegExp/prototype/flags/rethrow.html
 ```
+
+Comments:
+
+Tests require feature  `["regexp-dotall"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: OrdinaryGet was called! Ref: 9.1.8.1 3.c (Testing with Float64Array.)
@@ -1180,6 +1185,10 @@ uncaught exception: Test262Error: setBigInt64(100, poisoned) Expected a Test262E
 built-ins/DataView/prototype/setBigInt64/range-check-after-value-conversion.html
 ```
 
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: throws a TypeError getting a value from the detached buffer Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
@@ -1197,6 +1206,11 @@ uncaught exception: Test262Error: valid numeric index Expected a TypeError to be
 built-ins/TypedArrays/internals/Get/detached-buffer.html
 built-ins/TypedArrays/internals/Set/detached-buffer.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: valueOf Expected a Test262Error but got a TypeError
