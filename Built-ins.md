@@ -1071,16 +1071,6 @@ Target browser does not support 'Float64Array'.
 
 ---
 ```
-uncaught exception: Test262Error: `this` cannot be a SharedArrayBuffer Expected a TypeError but got a ReferenceError
-built-ins/ArrayBuffer/prototype/byteLength/this-is-sharedarraybuffer.html
-```
----
-```
-uncaught exception: Test262Error: `this` value cannot be a SharedArrayBuffer Expected a TypeError but got a ReferenceError
-built-ins/ArrayBuffer/prototype/slice/this-is-sharedarraybuffer.html
-```
----
-```
 uncaught exception: Test262Error: arguments.get Expected SameValue(«function() {
 built-ins/ThrowTypeError/unique-per-realm-function-proto.html
 ```
