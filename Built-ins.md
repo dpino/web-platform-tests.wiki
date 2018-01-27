@@ -660,6 +660,11 @@ Tests require feature  `["BigInt"]`, which is not supported in target browser.
 uncaught exception: Test262Error: $0x radix 2 Expected a SyntaxError but got a ReferenceError
 built-ins/BigInt/parseInt/empty-with-radix.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: %FunctionPrototype%.arguments getter/setter are both %ThrowTypeError% Expected SameValue(«function get arguments() {
@@ -861,10 +866,6 @@ built-ins/Number/prototype/toExponential/return-values.html
 ```
 
 Comments:
-
-```javascript
-
-```
 
 Apparently the error is in the following line:
 
