@@ -851,16 +851,6 @@ Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
-uncaught exception: Test262Error: Expected SameValue(«/(?:)/», «/(?:)/») to be true
-built-ins/RegExp/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«0», «0») to be true
-built-ins/Number/proto-from-ctor-realm.html
-```
----
-```
 uncaught exception: Test262Error: Expected SameValue(«2e+1», «3e+1») to be true
 built-ins/Number/prototype/toExponential/return-values.html
 ```
@@ -884,16 +874,6 @@ The test runs OK in Chrome.
 
 ---
 ```
-uncaught exception: Test262Error: Expected SameValue(«Error», «Error») to be true
-built-ins/Error/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object ArrayBuffer]», «[object ArrayBuffer]») to be true
-built-ins/ArrayBuffer/proto-from-ctor-realm.html
-```
----
-```
 uncaught exception: Test262Error: Expected SameValue(«[object ArrayBuffer]», «[object ArrayBuffer]») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/typedarray-arg-other-ctor-buffer-ctor-custom-species-proto-from-ctor-realm.html
 built-ins/TypedArrays/typedarray-arg-same-ctor-buffer-ctor-species-custom-proto-from-ctor-realm.html
@@ -903,54 +883,6 @@ Comments:
 
 Target browser does not support 'Float64Array'.
 
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object DataView]», «[object DataView]») to be true
-built-ins/DataView/proto-from-ctor-realm-sab.html
-built-ins/DataView/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object Map]», «[object Map]») to be true
-built-ins/Map/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object Object]», «[object Object]») to be true
-built-ins/Function/prototype/bind/proto-from-ctor-realm.html
-built-ins/Object/proto-from-ctor.html
-built-ins/Proxy/defineProperty/desc-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object Promise]», «[object Promise]») to be true
-built-ins/Promise/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object Set]», «[object Set]») to be true
-built-ins/Set/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object SharedArrayBuffer]», «[object SharedArrayBuffer]») to be true
-built-ins/SharedArrayBuffer/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object WeakMap]», «[object WeakMap]») to be true
-built-ins/WeakMap/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«[object WeakSet]», «[object WeakSet]») to be true
-built-ins/WeakSet/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«false», «false») to be true
-built-ins/Boolean/proto-from-ctor-realm.html
-```
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«function
@@ -966,17 +898,6 @@ The seconds test is an error created while importing the tests. There were 262 t
 
 AP: The script should not change \r characters in this tests.
 
----
-```
-uncaught exception: Test262Error: Expected SameValue(«function () {
-built-ins/Function/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected SameValue(«function Array() {
-built-ins/Proxy/apply/arguments-realm.html
-built-ins/Proxy/construct/arguments-realm.html
-```
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«gimuy», «gimsuy») to be true
@@ -1036,17 +957,7 @@ The assert condition expects that `resolveElementFunction` has no own property `
 The test also fails in Chrome.
 
 ---
-```
-uncaught exception: Test262Error: Expected SameValue(«», «») to be true
-built-ins/Array/proto-from-ctor-realm.html
-built-ins/String/proto-from-ctor-realm.html
-```
----
-```
-uncaught exception: Test262Error: Expected a RangeError but got a RangeError
-built-ins/Array/length/define-own-prop-length-overflow-realm.html
-```
----
+
 ```
 uncaught exception: Test262Error: Expected a RangeError but got a ReferenceError
 built-ins/BigInt/infinity-throws-rangeerror.html
@@ -1060,12 +971,6 @@ Comments:
 
 Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
----
-```
-uncaught exception: Test262Error: Expected a ReferenceError but got a ReferenceError
-built-ins/Function/internals/Construct/derived-this-uninitialized-realm.html
-```
----
 ```
 uncaught exception: Test262Error: Expected a SyntaxError but got a ReferenceError
 built-ins/BigInt/parseInt/arg-boolean.html
@@ -1095,6 +1000,11 @@ built-ins/BigInt/prototype/toString/prototype-call.html
 built-ins/TypedArrays/BigInt64Array/prototype/not-typedarray-object.html
 built-ins/TypedArrays/BigUint64Array/prototype/not-typedarray-object.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: Expected a TypeError but got a Test262Error (Testing with Float64Array.)
@@ -1111,33 +1021,6 @@ Comments:
 
 Target browser does not support 'Float64Array'.
 
----
-```
-uncaught exception: Test262Error: Expected a TypeError but got a TypeError
-built-ins/Function/internals/Call/class-ctor-realm.html
-built-ins/Function/internals/Construct/derived-return-val-realm.html
-built-ins/Proxy/apply/trap-is-not-callable-realm.html
-built-ins/Proxy/construct/trap-is-not-callable-realm.html
-built-ins/Proxy/defineProperty/null-handler-realm.html
-built-ins/Proxy/defineProperty/targetdesc-configurable-desc-not-configurable-realm.html
-built-ins/Proxy/defineProperty/targetdesc-not-compatible-descriptor-not-configurable-target-realm.html
-built-ins/Proxy/defineProperty/targetdesc-not-compatible-descriptor-realm.html
-built-ins/Proxy/defineProperty/targetdesc-undefined-not-configurable-descriptor-realm.html
-built-ins/Proxy/defineProperty/targetdesc-undefined-target-is-not-extensible-realm.html
-built-ins/Proxy/defineProperty/trap-is-not-callable-realm.html
-built-ins/Proxy/deleteProperty/trap-is-not-callable-realm.html
-built-ins/Proxy/get/trap-is-not-callable-realm.html
-built-ins/Proxy/getOwnPropertyDescriptor/result-type-is-not-object-nor-undefined-realm.html
-built-ins/Proxy/getOwnPropertyDescriptor/trap-is-not-callable-realm.html
-built-ins/Proxy/getPrototypeOf/trap-is-not-callable-realm.html
-built-ins/Proxy/has/trap-is-not-callable-realm.html
-built-ins/Proxy/isExtensible/trap-is-not-callable-realm.html
-built-ins/Proxy/ownKeys/return-not-list-object-throws-realm.html
-built-ins/Proxy/ownKeys/trap-is-not-callable-realm.html
-built-ins/Proxy/preventExtensions/trap-is-not-callable-realm.html
-built-ins/Proxy/set/trap-is-not-callable-realm.html
-built-ins/Proxy/setPrototypeOf/trap-is-not-callable-realm.html
-```
 ---
 ```
 uncaught exception: Test262Error: Expected a TypeError to be thrown but no exception was thrown at all
