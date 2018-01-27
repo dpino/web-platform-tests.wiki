@@ -665,11 +665,96 @@ built-ins/BigInt/parseInt/empty-with-radix.html
 uncaught exception: Test262Error: %FunctionPrototype%.arguments getter/setter are both %ThrowTypeError% Expected SameValue(«function get arguments() {
 built-ins/Function/prototype/restricted-property-arguments.html
 ```
+
+Comments:
+
+```javascript
+// Copyright (C) 2015 Caitlin Potter. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*--- 
+description: Intrinsic %FunctionPrototype% has poisoned own property "arguments"
+includes:
+  - propertyHelper.js
+es6id: 8.2.2 S12, 9.2.7
+---*/
+
+var FunctionPrototype = Function.prototype;
+
+assert.sameValue(FunctionPrototype.hasOwnProperty('arguments'), true, 'The result of %FunctionPrototype%.hasOwnProperty("arguments") is true');
+var descriptor = Object.getOwnPropertyDescriptor(FunctionPrototype, 'arguments');
+assert.sameValue(typeof descriptor.get, 'function', '%FunctionPrototype%.arguments is an accessor property');
+assert.sameValue(typeof descriptor.set, 'function', '%FunctionPrototype%.arguments is an accessor property');
+assert.sameValue(descriptor.get, descriptor.set, '%FunctionPrototype%.arguments getter/setter are both %ThrowTypeError%');
+
+assert.throws(TypeError, function() {
+  return FunctionPrototype.arguments;
+});
+
+assert.throws(TypeError, function() {
+  FunctionPrototype.arguments = {};
+});
+
+verifyNotEnumerable(FunctionPrototype, 'arguments');
+verifyConfigurable(FunctionPrototype, 'arguments');
+```
+
+The test runs OK in Chrome.
+
 ---
 ```
 uncaught exception: Test262Error: %FunctionPrototype%.caller getter/setter are both %ThrowTypeError% Expected SameValue(«function get caller() {
 built-ins/Function/prototype/restricted-property-caller.html
 ```
+
+Comments:
+
+```javascript
+// Copyright (C) 2015 Caitlin Potter. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*--- 
+description: Intrinsic %FunctionPrototype% has poisoned own property "caller"
+includes:
+  - propertyHelper.js
+es6id: 8.2.2 S12, 9.2.7
+---*/
+
+var FunctionPrototype = Function.prototype;
+
+assert.sameValue(FunctionPrototype.hasOwnProperty('caller'), true, 'The result of %FunctionPrototype%.hasOwnProperty("caller") is true');
+
+var descriptor = Object.getOwnPropertyDescriptor(FunctionPrototype, 'caller');
+assert.sameValue(typeof descriptor.get, 'function', '%FunctionPrototype%.caller is an accessor property');
+assert.sameValue(typeof descriptor.set, 'function', '%FunctionPrototype%.caller is an accessor property');
+assert.sameValue(descriptor.get, descriptor.set, '%FunctionPrototype%.caller getter/setter are both %ThrowTypeError%');
+
+assert.throws(TypeError, function() {
+  return FunctionPrototype.caller;
+});
+
+assert.throws(TypeError, function() {
+  FunctionPrototype.caller = {};
+});
+
+verifyNotEnumerable(FunctionPrototype, 'caller');
+verifyConfigurable(FunctionPrototype, 'caller');
+```
+
+The test returns the following error:
+
+```
+uncaught exception: Test262Error: %FunctionPrototype%.caller getter/setter are both %ThrowTypeError% Expected SameValue(«function get caller() { [native code] }», «function set caller() { [native code] }») to be true
+```
+
+Apparently the error is in the following line:
+
+```javascript
+assert.sameValue(descriptor.get, descriptor.set, '%FunctionPrototype%.caller getter/setter are both %ThrowTypeError%');
+```
+
+The test expects that both `descriptor.get` and `descriptor.set` are equals, but they're not.
+
 ---
 ```
 uncaught exception: Test262Error: -0 Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
@@ -774,6 +859,28 @@ built-ins/Number/proto-from-ctor-realm.html
 uncaught exception: Test262Error: Expected SameValue(«2e+1», «3e+1») to be true
 built-ins/Number/prototype/toExponential/return-values.html
 ```
+
+Comments:
+
+```javascript
+
+```
+
+Apparently the error is in the following line:
+
+```javascript
+assert.sameValue((25).toExponential(0), "3e+1");
+```
+
+On printing out `(25).toExponential(0)` on target browser the following result is returned:
+
+```
+(25).toExponential(0)
+"2e+1"
+```
+
+The test runs OK in Chrome.
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«Error», «Error») to be true
@@ -849,6 +956,15 @@ uncaught exception: Test262Error: Expected SameValue(«function
 built-ins/Function/prototype/toString/line-terminator-normalisation-CR-LF.html
 built-ins/Function/prototype/toString/line-terminator-normalisation-CR.html
 ```
+
+Comments:
+
+First test `line-terminator-normalisation-CR-LF.html` doesn't contain CR characters while it's comparing strings terminated with \n with strings terminated in \r\n.
+
+The seconds test is an error created while importing the tests. There were 262 tests containing CR characters (\r). Since that caused trouble in some tests, the script converts \r characters to \n characters which had a colateral effect on this tests.
+
+AP: The script should not change \r characters in this tests.
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«function () {
@@ -880,6 +996,44 @@ built-ins/Promise/resolve-function-name.html
 built-ins/Proxy/revocable/revocation-function-name.html
 built-ins/ThrowTypeError/name.html
 ```
+
+Comments:
+
+```javascript
+// Copyright (C) 2015 André Bargull. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+es6id: 25.4.4.1.2
+description: The `name` property of Promise.all Resolve Element functions
+info: >
+  A promise resolve function is an anonymous built-in function.
+
+  17 ECMAScript Standard Built-in Objects:
+    Every built-in Function object, including constructors, that is not
+    identified as an anonymous function has a name property whose value
+    is a String.
+---*/
+
+var resolveElementFunction;
+var thenable = {
+  then: function(fulfill) {
+    resolveElementFunction = fulfill;
+  }
+};
+function NotPromise(executor) {
+  executor(function(){}, function(){});
+}
+NotPromise.resolve = function(v) { return v; };
+Promise.all.call(NotPromise, [thenable]);
+
+assert.sameValue(Object.prototype.hasOwnProperty.call(resolveElementFunction, "name"), false);
+```
+
+The assert condition expects that `resolveElementFunction` has no own property `name`, but that's not true.
+
+The test also fails in Chrome.
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«», «») to be true
@@ -987,9 +1141,43 @@ built-ins/Proxy/setPrototypeOf/trap-is-not-callable-realm.html
 ```
 uncaught exception: Test262Error: Expected a TypeError to be thrown but no exception was thrown at all
 built-ins/ArrayBuffer/prototype/byteLength/detached-buffer.html
-built-ins/Function/internals/Construct/base-ctor-revoked-proxy-realm.html
 built-ins/Function/internals/Construct/base-ctor-revoked-proxy.html
 ```
+
+Comments:
+
+```javascript
+// Copyright (C) 2016 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+es6id: 24.1.4.1
+esid: sec-get-arraybuffer.prototype.bytelength
+description: Returns 0 if the buffer is detached
+info: >
+  24.1.4.1 get ArrayBuffer.prototype.byteLength
+
+  1. Let O be the this value.
+  ...
+  4. If IsDetachedBuffer(O) is true, throw a TypeError exception.
+  ...
+includes: [detachArrayBuffer.js]
+---*/
+
+var ab = new ArrayBuffer(1);
+
+$DETACHBUFFER(ab);
+
+assert.throws(TypeError, function() {
+  ab.byteLength;
+});
+```
+
+Assert expects a `TypeError` to be thrown but no exception is thrown when accessing `ab.byteLength`. Other tests that use the function `DETACHBUFFER` work OK (for instance, `built-ins/DataView/prototype/buffer/detached-buffer.html`), so it's not an issue of wrong implementation of the test262 API.
+
+The test also fails in Chrome.
+
+Regarding `built-ins/Function/internals/Construct/base-ctor-revoked-proxy.html`, the test works OK in Chrome.
+
 ---
 ```
 uncaught exception: Test262Error: Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
@@ -1069,6 +1257,50 @@ Target browser does not support 'Float64Array'.
 uncaught exception: Test262Error: arguments.get Expected SameValue(«function() {
 built-ins/ThrowTypeError/unique-per-realm-function-proto.html
 ```
+
+Comments:
+
+```javascript
+// Copyright (C) 2016 André Bargull. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+esid: sec-%throwtypeerror%
+description: >
+  %ThrowTypeError% is defined once for each realm.
+info: >
+  %ThrowTypeError% ( )
+
+  The %ThrowTypeError% intrinsic is an anonymous built-in function
+  object that is defined once for each realm.
+---*/
+
+var ThrowTypeError = Object.getOwnPropertyDescriptor(function(){ "use strict"; return arguments; }(), "callee").get;
+
+// Test with Function.prototype.arguments and Function.prototype.caller properties.
+var argumentsDesc = Object.getOwnPropertyDescriptor(Function.prototype, "arguments");
+var callerDesc = Object.getOwnPropertyDescriptor(Function.prototype, "caller");
+
+assert.sameValue(ThrowTypeError, argumentsDesc.get, "arguments.get");
+assert.sameValue(ThrowTypeError, argumentsDesc.set, "arguments.set");
+assert.sameValue(ThrowTypeError, callerDesc.set, "caller.set");
+assert.sameValue(ThrowTypeError, callerDesc.get, "caller.get");
+```
+
+The tests returns the following error:
+
+```
+uncaught exception: Test262Error: arguments.get Expected SameValue(«function() { [native code] }», «function get arguments() { [native code] }») to be true
+```
+
+The test fails on evaluating the expression:
+
+```javascript
+assert.sameValue(ThrowTypeError, argumentsDesc.get, "arguments.get");
+```
+
+The string literals returned by `ThrowTypeError` and `argumentsDesc.get` are not equals.
+
 ---
 ```
 uncaught exception: Test262Error: defineProperty returns false Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
