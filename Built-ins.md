@@ -1,6 +1,7 @@
-IFrame
-Distinct errors: 78
-Total files: 688
+IFrame:
+
+* Distinct errors: 78
+* Total files: 688
 
 ```
 ReferenceError: BigInt is not defined
