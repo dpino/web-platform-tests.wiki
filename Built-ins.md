@@ -673,6 +673,8 @@ built-ins/Function/prototype/restricted-property-arguments.html
 
 Comments:
 
+Original source: _built-ins/Function/prototype/restricted-property-arguments.js_
+
 ```javascript
 // Copyright (C) 2015 Caitlin Potter. All rights reserved.
 // This code is governed by the BSD license found in the LICENSE file.
@@ -714,6 +716,8 @@ built-ins/Function/prototype/restricted-property-caller.html
 
 Comments:
 
+Original source: _built-ins/Function/prototype/restricted-property-caller.html.js_
+
 ```javascript
 // Copyright (C) 2015 Caitlin Potter. All rights reserved.
 // This code is governed by the BSD license found in the LICENSE file.
@@ -750,7 +754,12 @@ The test returns the following error:
 
 ```
 uncaught exception: Test262Error: %FunctionPrototype%.caller getter/setter are both %ThrowTypeError% Expected SameValue(«function get caller() { [native code] }», «function set caller() { [native code] }») to be true
+js/test262/built-ins/Function/prototype/restricted-property-caller.html
 ```
+
+Comments:
+
+Original source: _built-ins/Function/prototype/restricted-property-caller.js_
 
 Apparently the error is in the following line:
 
@@ -857,6 +866,8 @@ built-ins/Number/prototype/toExponential/return-values.html
 
 Comments:
 
+Original source: _built-ins/Number/prototype/toExponential/return-values.js_
+
 Apparently the error is in the following line:
 
 ```javascript
@@ -920,6 +931,8 @@ built-ins/ThrowTypeError/name.html
 ```
 
 Comments:
+
+Original source: _built-ins/Promise/all/resolve-element-function-name.js_
 
 ```javascript
 // Copyright (C) 2015 André Bargull. All rights reserved.
@@ -1029,6 +1042,8 @@ built-ins/Function/internals/Construct/base-ctor-revoked-proxy.html
 ```
 
 Comments:
+
+Original source: _built-ins/ArrayBuffer/prototype/byteLength/detached-buffer.js_
 
 ```javascript
 // Copyright (C) 2016 the V8 project authors. All rights reserved.
@@ -1143,6 +1158,8 @@ built-ins/ThrowTypeError/unique-per-realm-function-proto.html
 ```
 
 Comments:
+
+Original source: _built-ins/ThrowTypeError/unique-per-realm-function-proto.js_
 
 ```javascript
 // Copyright (C) 2016 André Bargull. All rights reserved.
