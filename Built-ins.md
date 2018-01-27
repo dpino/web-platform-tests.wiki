@@ -870,6 +870,11 @@ built-ins/Proxy/construct/arguments-realm.html
 uncaught exception: Test262Error: Expected SameValue(«gimuy», «gimsuy») to be true
 built-ins/RegExp/prototype/flags/get-order.html
 ```
+
+Comments:
+
+Tests require feature  `["regexp-dotall"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«true», «false») to be true
@@ -1104,6 +1109,11 @@ built-ins/TypedArrays/internals/Set/tonumber-value-detached-buffer.html
 uncaught exception: Test262Error: dotAll: string Expected SameValue(«», «s») to be true
 built-ins/RegExp/prototype/flags/coercion-dotall.html
 ```
+
+Comments:
+
+Tests require feature  `["regexp-dotall"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: numericIndex == length Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
@@ -1129,11 +1139,21 @@ Tests require feature  `["BigInt"]`, which is not supported in target browser.
 uncaught exception: Test262Error: obj should have an own property BigInt64Array
 built-ins/TypedArrays/BigInt64Array/prop-desc.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: obj should have an own property BigUint64Array
 built-ins/TypedArrays/BigUint64Array/prop-desc.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: returns true with inherited key [1000000000000000000000] Expected SameValue(«false», «true») to be true (Testing with Float64Array.)
@@ -1159,6 +1179,7 @@ Tests require feature  `["BigInt"]`, which is not supported in target browser.
 uncaught exception: Test262Error: setBigInt64(100, poisoned) Expected a Test262Error but got a TypeError
 built-ins/DataView/prototype/setBigInt64/range-check-after-value-conversion.html
 ```
+
 ---
 ```
 uncaught exception: Test262Error: throws a TypeError getting a value from the detached buffer Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
