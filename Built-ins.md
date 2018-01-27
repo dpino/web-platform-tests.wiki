@@ -1,9 +1,7 @@
-IFrame:
+IFrame
+Distinct errors: 78
+Total files: 688
 
-* Distinct errors: 78
-* Total files: 688
-
-```
 ReferenceError: BigInt is not defined
 built-ins/BigInt/asIntN/asIntN.html
 built-ins/BigInt/asIntN/length.html
