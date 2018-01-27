@@ -833,7 +833,7 @@ var calls = 0;
 assert.sameValue(calls, 1);
 ```
 
-Error also happens when running the test in Chrome, however the error message is somehow clearer:
+Error also happens when running the test in Chrome, however the error message is more meaningful:
 
 ```javascript
 Uncaught Test262Error: Expected SameValue(«», «�») to be true
@@ -895,16 +895,48 @@ assert.sameValue(Object.hasOwnProperty.call(fn, 'name'), false);
 
 The assert statement expects `fn` doesn't have a property called `name` defined but that's not the case. The test also fails in Chrome.
 
-```
-
-```
-
-
 ---
 ```
 uncaught exception: Test262Error: Expected a DummyError but got a Test262Error
 language/expressions/assignment/S11.13.1_A7_T3.html
 ```
+
+Comments:
+
+Original source:
+
+```javascript
+// Copyright (C) 2015 André Bargull. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+info: Assignment Operator evaluates its operands from left to right.
+description: >
+    The left-hand side expression is evaluated before the right-hand side.
+    Left-hand side expression is MemberExpression: base[prop]. Evaluating
+    ToPropertyKey(prop) throws an error.
+---*/
+
+function DummyError() { }
+
+assert.throws(DummyError, function() {
+  var base = {};
+  var prop = {
+    toString: function() {
+      throw new DummyError();
+    }
+  };
+  var expr = function() {
+    $ERROR("right-hand side expression evaluated");
+  };
+
+  base[prop] = expr();
+});
+```
+
+On evaluation expression, `base[prop] = expr();` the test expects to coerce `prop` to a string which should throw a DummyError, however it seems the cast doesn't happen. Since `expr()` is evaluated instead, a Test262Error is thrown instead.
+
+
 ---
 ```
 uncaught exception: Test262Error: Expected a DummyError but got a TypeError
@@ -917,6 +949,46 @@ language/expressions/prefix-decrement/S11.4.5_A6_T2.html
 language/expressions/prefix-increment/S11.4.4_A6_T1.html
 language/expressions/prefix-increment/S11.4.4_A6_T2.html
 ```
+
+Comments:
+
+Original source:
+
+```javascript
+// Copyright (C) 2015 André Bargull. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+info: Operator x-- evaluates its reference expression once.
+description: >
+    The operand expression is evaluated exactly once. Operand expression is
+    MemberExpression: base[prop]. base is the null value.
+---*/
+
+function DummyError() { }
+
+assert.throws(DummyError, function() {
+  var base = null;
+  var prop = function() {
+    throw new DummyError();
+  };
+
+  base[prop()]--;
+});
+
+assert.throws(TypeError, function() {
+  var base = null;
+  var prop = {
+    toString: function() {
+      $ERROR("property key evaluated");
+    }
+  };
+
+  base[prop]--;
+});
+```
+
+The test expects that the evaluation of `prop()` in the expression `base[prop()]` is evaluated before `base` is dereferenced. However that doesn't seem to be the case. Variable `base` is evaluated first. Since `base` is null but is treated as an object a `TypeError` is thrown.
 ---
 ```
 uncaught exception: Test262Error: Expected a ReferenceError to be thrown but no exception was thrown at all
@@ -924,6 +996,43 @@ language/module-code/instn-named-bndng-dflt-named.html
 language/module-code/instn-named-bndng-dflt-star.html
 language/module-code/namespace/internals/get-str-found-uninit.html
 ```
+
+Comments:
+
+Original source:
+
+```javascript
+// Copyright (C) 2016 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+description: >
+    An ImportClause may contain both an ImportedDefaultBinding and NamedImports
+esid: sec-imports
+info: |
+    Syntax
+
+    ImportClause:
+      ImportedDefaultBinding
+      NameSpaceImport
+      NamedImports
+      ImportedDefaultBinding , NameSpaceImport
+      ImportedDefaultBinding , NamedImports
+flags: [module]
+---*/
+
+assert.throws(ReferenceError, function() {
+  typeof x;
+});
+
+assert.sameValue(y, undefined);
+
+export default 3;
+export var attr;
+import x, { attr as y } from './instn-named-bndng-dflt-named.js';
+```
+
+The test expects that the evaluation of `typeof x` throws a `ReferenceError`, however not exception is thrown at all. Evaluating a non-existing variable in JavaScript throws a `ReferenceError`, but when `typeof` evaluates a non-existent variable it doesn't throw a `ReferenceError`, not even in strict mode.
+
 ---
 ```
 uncaught exception: Test262Error: Expected a TypeError but got a Test262Error
@@ -952,26 +1061,176 @@ language/expressions/compound-assignment/S11.13.2_A7.8_T2.html
 language/expressions/compound-assignment/S11.13.2_A7.9_T1.html
 language/expressions/compound-assignment/S11.13.2_A7.9_T2.html
 ```
+
+Comments:
+
+Original source: 
+
+```javascript
+// Copyright (C) 2015 André Bargull. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+
+/*---
+info: Assignment Operator evaluates its operands from left to right.
+description: >
+    The left-hand side expression is evaluated before the right-hand side.
+    Left-hand side expression is MemberExpression: base[prop]. base is the
+    null value.
+---*/
+
+function DummyError() { }
+
+assert.throws(DummyError, function() {
+  var base = null;
+  var prop = function() {
+    throw new DummyError();
+  };
+  var expr = function() {
+    $ERROR("right-hand side expression evaluated");
+  };
+
+  base[prop()] = expr();
+});
+
+assert.throws(TypeError, function() {
+  var base = null;
+  var prop = {
+    toString: function() {
+      $ERROR("property key evaluated");
+    }
+  };
+  var expr = function() {
+    $ERROR("right-hand side expression evaluated");
+  };
+
+  base[prop] = expr();
+});
+
+```
+
+On the second, assert the evaluation of the statement `base[prop] = expr();` evaluates `expr()` before `base[prop]`. The evaluation of `expr()` throws an Test262Error. The test tries to prove that evaluation of assignments statements work left-to-right, but it seems right hand side expression are evaluated first.
+
 ---
 ```
 uncaught exception: Test262Error: Should not access the `next` method after the iteration prologue.
 language/statements/for-of/iterator-next-reference.html
 ```
+
+Comments:
+
+Original source: 
+
+```javascript
+// Copyright (C) 2013 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+esid: sec-getiterator
+description: >
+    The iterator's `next` method should be accessed only once with each
+    iteration as per the `GetIterator` abstract operation (7.4.1).
+features: [Symbol.iterator, for-of]
+---*/
+
+var iterable = {};
+var iterator = {};
+var iterationCount = 0;
+var loadNextCount = 0;
+
+iterable[Symbol.iterator] = function() {
+  return iterator;
+};
+
+function next() {
+  if (iterationCount) return { done: true };
+  return { value: 45, done: false };
+}
+Object.defineProperty(iterator, 'next', {
+  get() { loadNextCount++; return next; },
+  configurable: true
+});
+
+for (var x of iterable) {
+  assert.sameValue(x, 45);
+
+  Object.defineProperty(iterator, 'next', {
+    get: function() {
+      throw new Test262Error(
+          'Should not access the `next` method after the iteration prologue.');
+    }
+  });
+  iterationCount++;
+}
+assert.sameValue(iterationCount, 1);
+assert.sameValue(loadNextCount, 1);
+```
+
+The tests also fails in Chrome. Apparently `next()` is accessed on each iteration.
+
 ---
 ```
 uncaught exception: Test262Error: `compareArray(Object.getOwnPropertyNames(C), ['1', '2', 'length', 'prototype', 'a', 'c', 'name'])` returns `true`
 language/computed-property-names/class/static/method-number.html
 ```
+
+Comments:
+
+Original source: 
+
+```javascript
+/ Copyright (C) 2014 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+es6id: 12.2.5
+description: >
+    In a class, static computed property method names can be a number
+includes: [compareArray.js]
+---*/
+class C {
+  static a() { return 'A'; }
+  static [1]() { return 'B'; }
+  static c() { return 'C'; }
+  static [2]() { return 'D'; }
+}
+assert.sameValue(C.a(), 'A', "`C.a()` returns `'A'`. Defined as `static a() { return 'A'; }`");
+assert.sameValue(C[1](), 'B', "`C[1]()` returns `'B'`. Defined as `static [1]() { return 'B'; }`");
+assert.sameValue(C.c(), 'C', "`C.c()` returns `'C'`. Defined as `static c() { return 'C'; }`");
+assert.sameValue(C[2](), 'D', "`C[2]()` returns `'D'`. Defined as `static [2]() { return 'D'; }`");
+assert(
+  compareArray(Object.keys(C), []),
+  "`compareArray(Object.keys(C), [])` returns `true`"
+);
+assert(
+  compareArray(Object.getOwnPropertyNames(C), ['1', '2', 'length', 'prototype', 'a', 'c', 'name']),
+  "`compareArray(Object.getOwnPropertyNames(C), ['1', '2', 'length', 'prototype', 'a', 'c', 'name'])` returns `true`"
+);
+```
+
+I think the error message is wrong. It says:
+
+```
+Test262Error: `compareArray(Object.getOwnPropertyNames(C), ['1', '2', 'length', 'prototype', 'a', 'c', 'name'])` returns `true`
+```
+
+When it should says "returns `false`", because `compareArray` checks whether two arrays are equal and `assert` throws an Test262Error when the expression evaluated is false.
+
+Leaving that aside, the issue with the test is the array comparison. `Object.getOwnPropertyNames()` return the following array: `['1', '2', 'prototype', 'a', 'c', 'length', 'name']`. The test expects to find an array with the same values but in a different order. To fix the test the array should be sorted before comparing it (or make `compareArray` independent of array order).
+
 ---
 ```
 uncaught exception: Test262Error: `compareArray(Object.getOwnPropertyNames(C), ['length', 'prototype', 'a', 'b', 'c', 'd', 'name'])` returns `true`
 language/computed-property-names/class/static/method-string.html
 ```
+
+See `language/computed-property-names/class/static/method-number.html`.
+
 ---
 ```
 uncaught exception: Test262Error: `compareArray(Object.getOwnPropertyNames(C), ['length', 'prototype', 'a', 'c', 'name'])` returns `true`
 language/computed-property-names/class/static/method-symbol.html
 ```
+
+See `language/computed-property-names/class/static/method-number.html`.
+
 ---
 ```
 uncaught exception: Test262Error: binding is created but not initialized Expected a ReferenceError to be thrown but no exception was thrown at all
@@ -983,14 +1242,89 @@ language/module-code/instn-named-bndng-const.html
 language/module-code/instn-named-bndng-dflt-expr.html
 language/module-code/instn-named-bndng-let.html
 ```
+
+See `language/module-code/instn-named-bndng-dflt-cls.html`.
+
 ---
 ```
 uncaught exception: Test262Error: binding unmodified: local1 Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/namespace/internals/delete-exported-uninit.html
 ```
+
+See `language/module-code/instn-named-bndng-dflt-cls.html`.
+
 ---
 ```
 uncaught exception: Test262Error: hasOwnProperty: local1 Expected a ReferenceError to be thrown but no exception was thrown at all
 language/module-code/namespace/internals/get-own-property-str-found-uninit.html
 ```
+
+Comments:
+
+Original source: 
+
+```javascript
+// Copyright (C) 2016 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+esid: sec-module-namespace-exotic-objects-getownproperty-p
+description: >
+    Behavior of the [[GetOwnProperty]] internal method with a string argument
+    describing an uninitialized binding
+info: |
+    1. If Type(P) is Symbol, return OrdinaryGetOwnProperty(O, P).
+    2. Let exports be the value of O's [[Exports]] internal slot.
+    3. If P is not an element of exports, return undefined.
+    4. Let value be ? O.[[Get]](P, O).
+flags: [module]
+features: [let]
+---*/
+
+import * as ns from './get-own-property-str-found-uninit.js';
+
+assert.throws(ReferenceError, function() {
+  Object.prototype.hasOwnProperty.call(ns, 'local1');
+}, 'hasOwnProperty: local1');
+assert.throws(ReferenceError, function() {
+  Object.getOwnPropertyDescriptor(ns, 'local1');
+}, 'getOwnPropertyDescriptor: local1');
+
+assert.throws(ReferenceError, function() {
+  Object.prototype.hasOwnProperty.call(ns, 'renamed');
+}, 'hasOwnProperty: renamed');
+assert.throws(ReferenceError, function() {
+  Object.getOwnPropertyDescriptor(ns, 'renamed');
+}, 'getOwnPropertyDescriptor: renamed');
+
+assert.throws(ReferenceError, function() {
+  Object.prototype.hasOwnProperty.call(ns, 'indirect');
+}, 'hasOwnProperty: indirect');
+assert.throws(ReferenceError, function() {
+  Object.getOwnPropertyDescriptor(ns, 'indirect');
+}, 'getOwnPropertyDescriptor: indirect');
+
+assert.throws(ReferenceError, function() {
+  Object.prototype.hasOwnProperty.call(ns, 'default');
+}, 'hasOwnProperty: default');
+assert.throws(ReferenceError, function() {
+  Object.getOwnPropertyDescriptor(ns, 'default');
+}, 'getOwnPropertyDescriptor: default');
+
+export let local1 = 23;
+let local2 = 45;
+export { local2 as renamed };
+export { local1 as indirect } from './get-own-property-str-found-uninit.js';
+export default null;
+```
+
+The test expects a ReferenceError is thrown on evaluating the expression:
+
+```javascript
+assert.throws(ReferenceError, function() {
+  Object.prototype.hasOwnProperty.call(ns, 'local1');
+}, 'hasOwnProperty: local1');
+```
+
+However, checking that an object has an own property defined doesn't throw a `ReferenceError`.
+
 ---
