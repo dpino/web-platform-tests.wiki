@@ -1,3 +1,5 @@
+Target browser: Firefox Nightly 60.0a1 (2018-01-26).
+
 IFrame:
 * Distinct errors: 78
 * Total files: 688
@@ -40,7 +42,7 @@ built-ins/DataView/prototype/setBigInt64/set-values-return-undefined.html
 
 Comments:
 
-`BigInt` is not supported in target Firefox.
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
@@ -57,7 +59,7 @@ built-ins/TypedArrays/BigInt64Array/prototype/proto.html
 
 Comments:
 
-`BigInt` is not supported in target Firefox.
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
@@ -74,7 +76,7 @@ built-ins/TypedArrays/BigUint64Array/prototype/proto.html
 
 Comments:
 
-`BigInt` is not supported in target Firefox.
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
@@ -166,7 +168,7 @@ built-ins/Object/setPrototypeOf/bigint.html
 
 Comments:
 
-`BigInt` is not supported in target Firefox.
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
@@ -550,7 +552,7 @@ built-ins/RegExp/property-escapes/loose-matching.html
 
 Comments:
 
-Tests require feature `["regexp-unicode-property-escapes"]`, which is not supported in target Firefox.
+Tests require feature `["regexp-unicode-property-escapes"]`, which is not supported in target browser.
 
 ---
 ```
@@ -592,9 +594,10 @@ built-ins/RegExp/named-groups/unicode-property-names.html
 built-ins/RegExp/named-groups/unicode-references.html
 ```
 
-Comment:
+Comments:
 
-Tests require feature `["regexp-lookbehind"]`, which is not supported in target Firefox.
+Tests require feature `["regexp-lookbehind"]`, which is not supported in target browser.
+
 ---
 ```
 SyntaxError: invalid regular expression flag s
@@ -605,7 +608,9 @@ built-ins/RegExp/prototype/flags/return-order.html
 built-ins/RegExp/prototype/flags/this-val-regexp.html
 ```
 
-Tests require feature  `["regexp-dotall"]`, which is not supported in target Firefox.
+Comments:
+
+Tests require feature  `["regexp-dotall"]`, which is not supported in target browser.
 
 ---
 ```
@@ -614,7 +619,9 @@ built-ins/BigInt/constructor-from-string-syntax-errors.html
 built-ins/BigInt/value-of-throws.html
 ```
 
-`BigInt` is not supported in target Firefox.
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
@@ -631,6 +638,11 @@ built-ins/TypedArrays/no-args-proto-from-ctor-realm.html
 built-ins/TypedArrays/object-arg-proto-from-ctor-realm.html
 built-ins/TypedArrays/typedarray-arg-proto-from-ctor-realm.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 TypeError: toString method called on incompatible Object
@@ -646,7 +658,7 @@ built-ins/BigInt/parseInt/empty.html
 
 Comments:
 
-`BigInt` is not supported in target Firefox.
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
@@ -671,7 +683,7 @@ built-ins/TypedArrays/internals/Set/key-is-minus-zero.html
 
 Comments:
 
-`Float64Array` is not supported in target Firefox.
+Target browser does not support 'Float64Array'.
 
 ---
 ```
@@ -682,7 +694,7 @@ built-ins/TypedArrays/internals/Set/key-is-out-of-bounds.html
 
 Comments:
 
-`Float64Array` is not supported in target Firefox.
+Target browser does not support 'Float64Array'.
 
 ---
 ```
@@ -693,7 +705,7 @@ built-ins/BigInt/parseInt/radix-one.html
 
 Comments:
 
-`BigInt` is not supported in target Firefox.
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
 
 ---
 ```
@@ -701,14 +713,20 @@ uncaught exception: Test262Error: 0 Expected a TypeError to be thrown but no exc
 built-ins/TypedArrays/internals/HasProperty/detached-buffer-realm.html
 built-ins/TypedArrays/internals/HasProperty/detached-buffer.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: 0.1 Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/DefineOwnProperty/key-is-not-integer.html
 ```
+
 Comments:
 
-`Float64Array` is not supported in target Firefox.
+Target browser does not support 'Float64Array'.
 
 ---
 ```
@@ -716,9 +734,10 @@ uncaught exception: Test262Error: 1.1 Expected SameValue(«true», «false») to
 built-ins/TypedArrays/internals/HasProperty/key-is-not-integer.html
 built-ins/TypedArrays/internals/Set/key-is-not-integer.html
 ```
+
 Comments:
 
-`Float64Array` is not supported in target Firefox.
+Target browser does not support 'Float64Array'.
 
 ---
 ```
@@ -726,6 +745,11 @@ uncaught exception: Test262Error: DataView access at index -1 should throw Expec
 built-ins/DataView/prototype/getBigInt64/negative-byteoffset-throws.html
 built-ins/DataView/prototype/getBigUint64/negative-byteoffset-throws.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: DataView access at index Infinity should throw Expected a RangeError but got a TypeError
@@ -735,6 +759,11 @@ built-ins/DataView/prototype/getBigUint64/detached-buffer-after-toindex-byteoffs
 built-ins/DataView/prototype/getBigUint64/index-is-out-of-range.html
 built-ins/DataView/prototype/setBigInt64/detached-buffer-after-toindex-byteoffset.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«/(?:)/», «/(?:)/») to be true
@@ -766,6 +795,11 @@ uncaught exception: Test262Error: Expected SameValue(«[object ArrayBuffer]», �
 built-ins/TypedArrays/typedarray-arg-other-ctor-buffer-ctor-custom-species-proto-from-ctor-realm.html
 built-ins/TypedArrays/typedarray-arg-same-ctor-buffer-ctor-species-custom-proto-from-ctor-realm.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: Expected SameValue(«[object DataView]», «[object DataView]») to be true
@@ -866,6 +900,11 @@ built-ins/BigInt/negative-infinity-throws.rangeerror.html
 built-ins/BigInt/non-integer-rangeerror.html
 built-ins/BigInt/out-of-bounds-integer-rangeerror.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: Expected a ReferenceError but got a ReferenceError
@@ -877,11 +916,21 @@ uncaught exception: Test262Error: Expected a SyntaxError but got a ReferenceErro
 built-ins/BigInt/parseInt/arg-boolean.html
 built-ins/BigInt/parseInt/arg-undefined-null.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: Expected a Test262Error but got a TypeError
 built-ins/DataView/prototype/setBigInt64/detached-buffer-after-bigint-value.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: Expected a TypeError but got a ReferenceError
@@ -902,6 +951,11 @@ built-ins/TypedArray/prototype/reduce/callbackfn-detachbuffer.html
 built-ins/TypedArray/prototype/reduceRight/callbackfn-detachbuffer.html
 built-ins/TypedArray/prototype/some/callbackfn-detachbuffer.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: Expected a TypeError but got a TypeError
@@ -945,11 +999,21 @@ built-ins/TypedArrays/internals/GetOwnProperty/detached-buffer-realm.html
 built-ins/TypedArrays/internals/GetOwnProperty/detached-buffer.html
 built-ins/TypedArrays/internals/Set/detached-buffer-realm.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: Expected true but got false (Testing with Float32Array.)
 built-ins/TypedArray/prototype/slice/bit-precision.html
 ```
+
+Comments:
+
+Target browser does not support 'Float32Array'.
+
 ---
 ```
 uncaught exception: Test262Error: Let dotAll be ToBoolean(? Get(R, "dotAll")) Expected a Test262Error to be thrown but no exception was thrown at all
@@ -960,21 +1024,41 @@ built-ins/RegExp/prototype/flags/rethrow.html
 uncaught exception: Test262Error: OrdinaryGet was called! Ref: 9.1.8.1 3.c (Testing with Float64Array.)
 built-ins/TypedArrays/internals/Get/key-is-not-integer.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: Single leading U+180E Expected a SyntaxError but got a ReferenceError
 built-ins/BigInt/parseInt/leading-u180e.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: Throws TypeError on valid numeric index if instance has a detached buffer Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
 built-ins/TypedArrays/internals/DefineOwnProperty/detached-buffer.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: ToNumber runs before ToInteger(index) Expected a Test262Error to be thrown but no exception was thrown at all (Testing with Float64Array.)
 built-ins/TypedArrays/internals/Set/tonumber-value-throws.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: `this` cannot be a SharedArrayBuffer Expected a TypeError but got a ReferenceError
@@ -995,11 +1079,21 @@ built-ins/ThrowTypeError/unique-per-realm-function-proto.html
 uncaught exception: Test262Error: defineProperty returns false Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/DefineOwnProperty/key-is-minus-zero.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: detaching a ArrayBuffer during defining an element of a typed array viewing it should throw Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
 built-ins/TypedArrays/internals/DefineOwnProperty/tonumber-value-detached-buffer.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: detaching a ArrayBuffer during setting an element of a typed array viewing it should throw Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
@@ -1015,11 +1109,21 @@ built-ins/RegExp/prototype/flags/coercion-dotall.html
 uncaught exception: Test262Error: numericIndex == length Expected SameValue(«true», «false») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/DefineOwnProperty/key-is-greater-than-last-index.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: obj should have an own property BigInt
 built-ins/BigInt/prop-desc.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: obj should have an own property BigInt64Array
@@ -1035,11 +1139,21 @@ built-ins/TypedArrays/BigUint64Array/prop-desc.html
 uncaught exception: Test262Error: returns true with inherited key [1000000000000000000000] Expected SameValue(«false», «true») to be true (Testing with Float64Array.)
 built-ins/TypedArrays/internals/HasProperty/key-is-not-canonical-index.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: setBigInt64(-1.5, poisoned) Expected a RangeError but got a TypeError
 built-ins/DataView/prototype/setBigInt64/index-check-before-value-conversion.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
 ---
 ```
 uncaught exception: Test262Error: setBigInt64(100, poisoned) Expected a Test262Error but got a TypeError
@@ -1051,6 +1165,11 @@ uncaught exception: Test262Error: throws a TypeError getting a value from the de
 built-ins/TypedArray/prototype/find/predicate-may-detach-buffer.html
 built-ins/TypedArray/prototype/findIndex/predicate-may-detach-buffer.html
 ```
+
+Comments:
+
+Target browser does not support 'Float64Array'.
+
 ---
 ```
 uncaught exception: Test262Error: valid numeric index Expected a TypeError to be thrown but no exception was thrown at all (Testing with Float64Array.)
@@ -1064,3 +1183,7 @@ built-ins/DataView/prototype/getBigInt64/return-abrupt-from-tonumber-byteoffset.
 built-ins/DataView/prototype/getBigUint64/return-abrupt-from-tonumber-byteoffset.html
 built-ins/DataView/prototype/setBigInt64/return-abrupt-from-tobigint-value.html
 ```
+
+Comments:
+
+Tests require feature  `["BigInt"]`, which is not supported in target browser.
