@@ -110,3 +110,6 @@ WPT's test262 (IFrame):
 | Language  | 14223   | 14822 | 599    |
 | Intl402   | 231     | 236   | 5      |
 
+## Test data
+
+The test results data was obtained by running a script that runs all the tests for the discussed blocks: annexB, built-ins, intl402 and language. The script is available here: . The dataset can be downloaded from here:
