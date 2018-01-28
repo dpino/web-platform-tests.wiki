@@ -76,6 +76,7 @@ info: |
 
 The issue seems to be that `arguments.toString()` returns "function arguments() {}" and not "[object Arguments]" as the test expects.
 
+---
 
 ```
 SyntaxError: invalid regular expression flag s
@@ -85,6 +86,8 @@ annexB/built-ins/RegExp/prototype/flags/order-after-compile.html
 Comments:
 
 Flag 's' is not supported in target browser.
+
+---
 
 ```
 SyntaxError: invalid regexp group
