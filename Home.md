@@ -88,6 +88,14 @@ These are the results of the tests when run as a DedicatedWorker:
 
 The test results only contain the differences regarding IFrame.
 
+## Test data & scripts
+
+The test results data was obtained by running a script that runs all the tests for the discussed blocks: annexB, built-ins, intl402 and language. 
+
+* Dataset: https://people.igalia.com/dpino/wpt/wpt-test262-output.tar.gz
+* Script that runs all the tests: https://gist.github.com/dpino/421396231b43188661d8d47b554f0e75
+* Script that builds a report for an agent from a a test output: https://gist.github.com/dpino/dce311222234e6504546fda1d9ab938e
+
 ## Comparison with Test262-Web-Runner
 
 Test262-Web-Runner (https://github.com/bakkot/test262-web-runner) is another project that runs the test262 suite inside a web browser. Unlike web-platform-tests it lacks tooling for collecting results and reporting. In addition, it only runs the tests in an IFrame agent. On the other hand, it's an useful and informative tool and useful guideline to compare to.
@@ -109,7 +117,3 @@ WPT's test262 (IFrame):
 | Built-ins | 12824   | 13446 | 622    |
 | Language  | 14223   | 14822 | 599    |
 | Intl402   | 231     | 236   | 5      |
-
-## Test data
-
-The test results data was obtained by running a script that runs all the tests for the discussed blocks: annexB, built-ins, intl402 and language. The script is available here: . The dataset can be downloaded from here:
