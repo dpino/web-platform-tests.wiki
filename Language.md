@@ -1355,4 +1355,5 @@ assert.throws(ReferenceError, function() {
 
 However, checking that an object has an own property defined doesn't throw a `ReferenceError`.
 
----
+## Strict mode
+
