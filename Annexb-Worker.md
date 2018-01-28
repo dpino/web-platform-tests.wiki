@@ -58,3 +58,7 @@ js/test262/annexB/language/global-code/if-stmt-else-decl-global-init.html
 js/test262/annexB/language/global-code/switch-case-global-init.html
 js/test262/annexB/language/global-code/switch-dflt-global-init.html
 ```
+
+## Strict mode
+
+There are no differences respect non-strict mode.
