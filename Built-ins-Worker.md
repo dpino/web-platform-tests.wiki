@@ -346,6 +346,7 @@ js/test262/built-ins/Function/15.3.5.4_2-8gs.html
 js/test262/built-ins/Function/15.3.5.4_2-95gs.html
 ```
 ---
+```
 uncaught exception: Test262Error: Function is the property of global
 js/test262/built-ins/Function/S15.3_A1.html
 ```
@@ -389,4 +390,3 @@ js/test262/built-ins/TypedArray/prototype/findIndex/predicate-call-this-non-stri
 uncaught exception: this.prop should take precedence over Object.prototype.prop
 js/test262/built-ins/Object/defineProperty/15.2.3.6-4-625gs.html
 ```
-
