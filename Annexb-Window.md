@@ -1,7 +1,7 @@
 **Window**
 
-Distinct errors: 3
-Total files: 3
+* Distinct errors: 3
+* Total files: 3
 
 ---
 
