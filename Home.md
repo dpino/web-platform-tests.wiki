@@ -99,7 +99,7 @@ Test262-Web-Runner (https://github.com/bakkot/test262-web-runner) is another pro
 | Language  | 13917   | 14822 | 905    |
 | Intl402   | 231     | 236   | 5      |
 
-WPT's test262 (IFrame)
+WPT's test262 (IFrame):
 
 | Block     | Success | Total | Failed |
 |-----------|---------|-------|--------|
