@@ -5,6 +5,8 @@ IFrame:
 * Distinct errors: 3
 * Total files: 3
 
+---
+
 ```
 uncaught exception: Test262Error: Expected SameValue(«function arguments() {}», «[object Arguments]») to be true
 annexB/language/function-code/block-decl-func-skip-arguments.html
