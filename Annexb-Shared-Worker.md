@@ -1,1 +1,1 @@
-**Shared Worker*
+**Shared Worker**
