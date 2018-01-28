@@ -1322,3 +1322,50 @@ built-ins/DataView/prototype/setBigInt64/return-abrupt-from-tobigint-value.html
 Comments:
 
 Tests require feature  `["BigInt"]`, which is not supported in target browser.
+
+## Strict mode
+
+There's one extra error.
+
+```
+too much recursion
+js/test262/language/statements/try/tco-catch-finally.html
+js/test262/language/statements/try/tco-catch.html
+js/test262/language/statements/try/tco-finally.html
+```
+
+// Copyright (C) 2016 the V8 project authors. All rights reserved.
+// This code is governed by the BSD license found in the LICENSE file.
+/*---
+description: Statement within statement is a candidate for tail-call optimization.
+esid: static-semantics-hasproductionintailposition
+flags: [onlyStrict]
+features: [tail-call-optimization]
+includes: [tcoHelper.js]
+---*/
+
+Comments:
+
+Original source: _js/test262/language/statements/try/tco-catch-finally.js_
+
+```javascript
+var callCount = 0;
+(function f(n) {
+  if (n === 0) {
+    callCount += 1
+    return;
+  }
+  try { } catch (err) { } finally {
+    return f(n - 1);
+  }
+}($MAX_ITERATIONS));
+assert.sameValue(callCount, 1);
+```
+
+On running the test in Chrome it fails with a different error message:
+
+```
+Uncaught RangeError: Maximum call stack size exceeded
+```
+
+$MAX_ITERATIONS is a variable defined in `tcoHelper`. It has a value of 100000.
