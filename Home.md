@@ -92,9 +92,9 @@ The test results only contain the differences regarding IFrame.
 
 The test results data was obtained by running a script that runs all the tests for the discussed blocks: annexB, built-ins, intl402 and language. 
 
-* Dataset: https://people.igalia.com/dpino/wpt/wpt-test262-output.tar.gz
-* Script that runs all the tests: https://gist.github.com/dpino/421396231b43188661d8d47b554f0e75
-* Script that builds a report for an agent from a a test output: https://gist.github.com/dpino/dce311222234e6504546fda1d9ab938e
+* Dataset: [wpt-test262-results.tar.gz](https://people.igalia.com/dpino/wpt/wpt-test262-results.tar.gz).
+* Script that runs all the tests: [run-all.sh](https://gist.github.com/dpino/421396231b43188661d8d47b554f0e75).
+* Script that builds a report for an agent from a a test output: [make-report.pl](https://gist.github.com/dpino/dce311222234e6504546fda1d9ab938e)
 
 ## Comparison with Test262-Web-Runner
 
