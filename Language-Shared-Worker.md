@@ -35,6 +35,7 @@ ReferenceError: test262 is not defined
 js/test262/language/global-code/unscopables-ignored.html
 ```
 --- 
+```
 ReferenceError: y is not defined
 js/test262/language/identifier-resolution/S11.1.2_A1_T1.html
 ```
