@@ -81,10 +81,10 @@ Another issue with Workers results is that some of them are reported as failed s
 
 These are the results of the tests when run as a DedicatedWorker:
 
-* [annexB-worker](http://github.com/dpino/web-platform-tests/wiki/annexb-worker)
-* [built-ins-worker](http://github.com/dpino/web-platform-tests/wiki/built-ins-worker)
-* [intl402-worker](http://github.com/dpino/web-platform-tests/wiki/intl402-worker)
-* [language-worker](http://github.com/dpino/web-platform-tests/wiki/language-worker)
+* [annexB-shared-worker](http://github.com/dpino/web-platform-tests/wiki/annexb-shared-worker)
+* [built-ins-shared-worker](http://github.com/dpino/web-platform-tests/wiki/built-ins-shared-worker)
+* [intl402-shared-worker](http://github.com/dpino/web-platform-tests/wiki/intl402-shared-worker)
+* [language-shared-worker](http://github.com/dpino/web-platform-tests/wiki/language-shared-worker)
 
 The test results only contain the differences regarding IFrame.
 
