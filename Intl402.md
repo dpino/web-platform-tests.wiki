@@ -1,6 +1,5 @@
-**Intl402**
+## IFrame
 
-IFrame:
 * Distinct errors: 3
 * Total files: 5
 
@@ -67,4 +66,4 @@ The expected strings don't match. Perhaps it's an issue due to OS environment se
 
 ## Strict mode
 
-No differences respect non-strict mode. 
+There are no differences respect non-strict mode. 
