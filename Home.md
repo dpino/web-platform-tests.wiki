@@ -15,8 +15,8 @@ In addition to wrapping the tests as web-platform-test it was necessary to imple
 
 ## Environment
 
-| **Browser** | Firefox Nightly v60.0a1 (2018-01-26) |
-| **OS** | Ubuntu 17.03 |
+* **Browser**: Firefox Nightly v60.0a1 (2018-01-26)
+* **OS**: Ubuntu 17.04
 
 ## Results
 
