@@ -1,7 +1,7 @@
 **Window**
 
-Distinct errors: 28
-Total files: 609
+* Distinct errors: 28
+* Total files: 609
 
 The error messages are the same as IFrame. However, it's reported that 10 tests more failed.
 
