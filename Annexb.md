@@ -98,7 +98,7 @@ Comments:
 
 The test depends on the features `["regexp-named-groups", "regexp-lookbehind"]` which seem not to be supported on the target browser.
 
-**Strict mode**
+## Strict mode
 
 There are not extra errors respect non-strict mode.
 
