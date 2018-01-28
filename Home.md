@@ -1,8 +1,94 @@
-Running test262 as web-platform-tests
+# Introduction
 
-Blocks:
+This wiki compiles all the results of running the test262 suite inside a browser (Firefox) as web-platform-tests.
+
+Each test is run in 4 different agents:
+
+* IFrame
+* Window
+* DedicatedWorker
+* SharedWorker
+
+Each test from test262 suite is generally run in strict and non-strict semantics, unless a test flag indicates otherwise. That means that in most cases each test is run under 8 different contexts.
+
+In addition to wrapping the tests as web-platform-test it was necessary to implement test262 semantics, specified in https://github.com/tc39/test262/blob/master/INTERPRETING.md.
+
+## Environment
+
+| **Browser** | Firefox Nightly v60.0a1 (2018-01-26) |
+| **OS** | Ubuntu 17.03 |
+
+## Results
+
+The test262 suite is grouped in 5 big blocks:
+
+* AnnexB
+* Built-ins.
+* Harness.
+* Intl402.
+* Language.
+
+All the blocks are ported except for the 'harness' which is used to verify test262 harnessing code is correct.
+
+### IFrame
+
+These are the results of the tests when run as an IFrame:
 
 * [annexB](http://github.com/dpino/web-platform-tests/wiki/annexb)
 * [built-ins](http://github.com/dpino/web-platform-tests/wiki/built-ins)
 * [intl402](http://github.com/dpino/web-platform-tests/wiki/intl402)
 * [language](http://github.com/dpino/web-platform-tests/wiki/language)
+
+Each page contains a list with all the failing tests grouped by error message. It's expected that test returning the same error message failed due to the same reason. For each of this error message, the first failing test in the group is tested in detail, to determine whether the error is due to some issue porting the test or it's the expected result considering the testing environment.
+
+The 'language' and 'built-ins' blocks are the blocks with more failing tests. Most of the times the errors are due to the lack of support of certain features in the target browser (BigInt, Float64Array, , etc). A small number of tests fail to either an issue in the test or in the browser. For instance, there are tests that fail in the target browser but pass in Google Chrome.
+
+At the of each page results, it's commented whether there are difference in strict mode.
+
+The IFrame results are used as a baseline for all the other agents.
+
+# Window
+
+These are the results of the tests when run in a separated Window:
+
+* [annexB-window](http://github.com/dpino/web-platform-tests/wiki/annexb-window)
+* [built-ins-window](http://github.com/dpino/web-platform-tests/wiki/built-ins-window)
+* [intl402-window](http://github.com/dpino/web-platform-tests/wiki/intl402-window)
+* [language-window](http://github.com/dpino/web-platform-tests/wiki/language-window)
+
+The test results only contain the differences regarding IFrame.
+
+# Worker
+
+These are the results of the tests when run as a DedicatedWorker:
+
+* [annexB-worker](http://github.com/dpino/web-platform-tests/wiki/annexb-worker)
+* [built-ins-worker](http://github.com/dpino/web-platform-tests/wiki/built-ins-worker)
+* [intl402-worker](http://github.com/dpino/web-platform-tests/wiki/intl402-worker)
+* [language-worker](http://github.com/dpino/web-platform-tests/wiki/language-worker)
+
+The test results only contain the differences regarding IFrame.
+
+In the case of a DedicatedWorker much more tests fail that in the IFrame and Window cases. Part of the reason is the difficulty of implementing some of the test262 semantics. More precisely the operations `createRealm` and `evalScript`.
+
+The function `createRealm` returns a Realm implemented as a shim using an IFrame. Since workers cannot access the DOM is not possible to provide a shim of a Realm in a Worker context.
+
+The function `evalScript`, as specified in https://github.com/tc39/test262/blob/master/INTERPRETING.md, creates a new element `script` which is fed with a code snippet and the lastly the `script` element is appended into the DOM. Since the worker cannot access DOM is not possible to implement this function in a a Worker context.
+
+Another issue with Workers results is that some of them are reported as failed showing up a message related with SharedWorkers. This is apparently an issue of running the test in a batch. When these tests reported as failed are run individually they run OK.
+
+# SharedWorker
+
+These are the results of the tests when run as a DedicatedWorker:
+
+* [annexB-worker](http://github.com/dpino/web-platform-tests/wiki/annexb-worker)
+* [built-ins-worker](http://github.com/dpino/web-platform-tests/wiki/built-ins-worker)
+* [intl402-worker](http://github.com/dpino/web-platform-tests/wiki/intl402-worker)
+* [language-worker](http://github.com/dpino/web-platform-tests/wiki/language-worker)
+
+The test results only contain the differences regarding IFrame.
+
+## Comparison with Test262-Web-Runner
+
+Test262-Web-Runner is another project that runs the test262 suite inside a web browser. Unlike web-platform-tests it lacks tooling for collecting results and reporting. In addition, it only runs the tests in an IFrame agent. On the other hand, it's an useful and informative tool and useful guideline to compare to.
+
