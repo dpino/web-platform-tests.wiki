@@ -342,6 +342,34 @@ These tests depend on the feature "class-fields", which is not supported yet in 
 
 ---
 ```
+SyntaxError: import declarations may only appear at top level of a module
+js/test262/language/module-code/eval-rqstd-abrupt.html
+js/test262/language/module-code/eval-self-once.html                                     
+js/test262/language/module-code/instn-iee-bndng-cls.html
+js/test262/language/module-code/instn-iee-bndng-const.html                              
+js/test262/language/module-code/instn-named-bndng-cls.html                              
+js/test262/language/module-code/instn-star-ambiguous.html                               
+js/test262/language/module-code/instn-star-iee-cycle.html
+```
+
+Comments:
+
+The errors are false negatives. They don't happen if running the tests individually or running only the IFrame tests.
+
+---
+
+```
+SyntaxError: import not found: default
+js/test262/language/module-code/instn-named-bndng-dflt-cls.html                         
+```
+
+Comments:
+
+The errors are false negatives. They don't happen if running the tests individually or running only the IFrame tests.
+
+---                          
+
+```
 SyntaxError: missing : after property id
 language/expressions/class/fields-after-same-line-gen-computed-names.html
 language/expressions/class/fields-after-same-line-gen-computed-symbol-names.html
