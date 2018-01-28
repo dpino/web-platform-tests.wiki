@@ -1,6 +1,4 @@
-**AnnexB**
-
-IFrame:
+## IFrame
 
 * Distinct errors: 3
 * Total files: 3
@@ -102,5 +100,5 @@ The test depends on the features `["regexp-named-groups", "regexp-lookbehind"]` 
 
 ## Strict mode
 
-There are not extra errors respect non-strict mode.
+There are not differences respect non-strict mode.
 
