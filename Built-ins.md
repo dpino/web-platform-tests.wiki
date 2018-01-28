@@ -1,6 +1,5 @@
-Target browser: Firefox Nightly 60.0a1 (2018-01-26).
+**IFrame**
 
-IFrame:
 * Distinct errors: 53
 * Total files: 622
 
