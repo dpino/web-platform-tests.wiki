@@ -69,11 +69,14 @@ These are the results of the tests when run as a DedicatedWorker:
 
 The test results only contain the differences regarding IFrame.
 
-In the case of a DedicatedWorker much more tests fail that in the IFrame and Window cases. Part of the reason is the difficulty of implementing some of the test262 semantics. More precisely the operations `createRealm` and `evalScript`.
+In the case of a DedicatedWorker much more tests fail that in the IFrame and Window cases. Part of the reason is the difficulty of implementing some of the test262 semantics. Test262's tests require the following host defined functions:
 
-The function `createRealm` returns a Realm implemented as a shim using an IFrame. Since workers cannot access the DOM is not possible to provide a shim of a Realm in a Worker context.
+* **createRealm**. Realms are not supported natively on browsers yet. However, they can be polyfill using an IFrame. That's how it's done for the IFrame and Window agent case. Since Workers cannot access the DOM it's not possible to provide a Realm shim using IFrames.
+* **detachArrayBuffer**. This operation can be emulated via GlobalScope.postMessage but workers only have access to WorkerScope.postMessage.
+* **evalScript**. The implementation of this operation requires creating a new `script` element and append it to the DOM. Since Workers don't have access to the DOM, it's not possible to implement this operation.
+* **IsHTMLDDA**. The operation should return `document.all`, which requires access to the DOM.
 
-The function `evalScript`, as specified in https://github.com/tc39/test262/blob/master/INTERPRETING.md, creates a new element `script` which is fed with a code snippet and the lastly the `script` element is appended into the DOM. Since the worker cannot access DOM is not possible to implement this function in a a Worker context.
+So far, the importer is still running these tests for Workers although these functions cannot be implemented in this context. One more suitable solution could be to blacklist tests containing these operations for the Workers case.
 
 Another issue with Workers results is that some of them are reported as failed showing up a message related with SharedWorkers. This is apparently an issue of running the test in a batch. When these tests reported as failed are run individually they run OK.
 
