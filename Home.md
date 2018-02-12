@@ -120,3 +120,39 @@ WPT's test262 (IFrame):
 | Built-ins | 12824   | 13446 | 622    |
 | Language  | 14223   | 14822 | 599    |
 | Intl402   | 231     | 236   | 5      |
+
+## Agent tests
+
+As part of the test262 suite, there are a series of tests that use the JavaScript shell agent abstraction. These tests are a total of 14:
+
+```
+wait/did-timeout.js
+wait/good-views.js
+wait/nan-timeout.js
+wait/negative-timeout.js
+wait/no-spurious-wakeup.js
+wait/was-woken.js
+wake/wake-all.js
+wake/wake-all-on-loc.js
+wake/wake-in-order.js
+wake/wake-nan.js
+wake/wake-negative.js
+wake/wake-one.js
+wake/wake-two.js
+wake/wake-zero.js
+```
+
+The agent abstraction differs significantly from the browser's Workers API. On discussions with Lars Hansen, he commented he was on the way of changing the current agent API for a new one that resembles much more to the browser's Workers API.
+
+Since the current agent API will eventually get outdated, what I did instead was rewrite these tests using the new API proposed by Lars. That allowed me to learn what are the rough edges that still need to be polished to make these tests ready to be consumed by a browser without change.
+
+One I rewrote the tests and test them by running them in Firefox, I import them as any of the other tests. Still I rewrote custom harnessing code for handling these tests are they need to handle some particularities and in certain aspects are less complex than the rest of the tests.
+
+The tests cover the following scenarios:
+
+* Frame -> DedicatedWorker.
+* Window -> DedicatedWorker.
+* DedicatedWorker -> DedicatedWorker.
+* SharedWorker -> DedicatedWorker.
+
+Initially, I aimed to replace the generic agent Worker for a SharedWorker and a ServiceWorker, but I found several cons. In one hand all these tests pass a SharedArrayBuffer between one agent and another. A SharedWorker cannot received a SharedArrayBuffer, so the test launch an Exception a soon as the host agent sends a postMessage to the SharedWorker. As for the ServiceWorker scenario, at this moment ServiceWorkers cannot instantiate Workers (in addition, Chrome do not allow the creation of a Worker from a Worker9). On the other hand, ServiceWorkers cannot be created on the fly so the original source code of the test would need to be reconsider.
